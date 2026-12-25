@@ -28,6 +28,7 @@ const PAIRS: [string, string, number][] = [
   ["fg-faint", "surface", TEXT],
   ["fg-on-accent", "accent", TEXT],
   ["fg-on-accent", "accent-hover", TEXT],
+  ["bg", "danger", TEXT],
   ...["accent", "live", "warn", "danger", "series-1", "series-2", "series-3", "series-4", "series-5", "series-6"].map((role): [string, string, number] => [role, "bg", GRAPHIC]),
 ];
 

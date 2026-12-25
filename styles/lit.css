@@ -1,0 +1,23 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The light along what is chosen or on, in `--lm-lit`, else the accent. `data-lit` lights a bed; a host's own part wears
+ * `.lm-lit` and draws with the words:
+ *
+ *   --lm-lit-side, --lm-lit-foot   the light down a leading side, and along a foot
+ *   --lm-lit-ground                a ground warmed from that side
+ *   --lm-lit-row                   the plate of a chosen row
+ *
+ * Declared where they are read: on the root they would keep the root's colour. */
+:where(.lm-lit, .lm-bed[data-lit], .lm-capsule) {
+  --lm-lit-colour: var(--lm-lit, var(--lm-accent));
+  --lm-lit-side: linear-gradient(to bottom, color-mix(in oklab, var(--lm-lit-colour) 20%, transparent), var(--lm-lit-colour) 50%, color-mix(in oklab, var(--lm-lit-colour) 20%, transparent));
+  --lm-lit-foot: linear-gradient(to right, color-mix(in oklab, var(--lm-lit-colour) 30%, transparent), var(--lm-lit-colour) 50%, color-mix(in oklab, var(--lm-lit-colour) 30%, transparent));
+  --lm-lit-ground: radial-gradient(70% 140% at 0% 50%, color-mix(in oklab, var(--lm-lit-colour) 16%, transparent), transparent 70%);
+  --lm-lit-row: linear-gradient(to right, color-mix(in oklab, var(--lm-lit-colour) 12%, transparent), color-mix(in oklab, var(--lm-media-fg) 5%, transparent) 60%);
+}
+
+.lm-bed[data-lit] {
+  --lm-bed-mark: var(--lm-lit-side) 0 0 / var(--lm-lit-w) 100% no-repeat;
+  --lm-bed-lit: var(--lm-lit-row);
+}

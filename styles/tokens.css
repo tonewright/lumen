@@ -88,6 +88,7 @@
   /* the cut: what is pressed leans by the slant onto one corner, its label kept clear of the leaning ends */
   --lm-cut-slant: 6deg;
   --lm-radius-cut: 3px;
+  --lm-lit-w: 3px;
   --lm-bed-skew: calc(-1 * var(--lm-cut-slant));
   --lm-bed-clear: calc(tan(var(--lm-cut-slant)) * var(--lm-control-h));
   --lm-bed-clear-sm: calc(tan(var(--lm-cut-slant)) * var(--lm-control-h-sm));
@@ -113,6 +114,8 @@
 
   /* type */
   --lm-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  /* The cut Windows draws for 12px and under, sturdier than the text one. */
+  --lm-font-ui-small: "Segoe UI Variable Small", var(--lm-font-ui);
   --lm-font-mono: "Cascadia Code", "SF Mono", ui-monospace, "Consolas", monospace;
 
   --lm-text-xs: 11px;

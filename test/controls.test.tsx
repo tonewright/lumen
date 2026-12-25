@@ -5,8 +5,8 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState, type ReactNode } from "react";
-import { describe, expect, it } from "vitest";
-import { Button, Capsule, Checkbox, Dot, Popover, Radio, RadioGroup, Switch, TrafficLights, buttonClass } from "../src/index.js";
+import { describe, expect, it, vi } from "vitest";
+import { Button, Capsule, Checkbox, Dot, Popover, Radio, RadioGroup, Slider, Switch, TrafficLights, buttonClass } from "../src/index.js";
 
 function Held<T>({ from, children }: { from: T; children: (value: T, set: (value: T) => void) => ReactNode }) {
   const [value, set] = useState(from);
@@ -82,18 +82,32 @@ describe("Capsule", () => {
     expect(screen.getByRole("radio", { name: "Rows" })).toHaveFocus();
     await userEvent.keyboard("{ArrowRight}");
     expect(screen.getByRole("radio", { name: "Grid" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Grid" })).toHaveFocus();
     expect(screen.getAllByRole("radio").map((one) => one.tabIndex)).toEqual([0, -1]);
+    await userEvent.keyboard("{ArrowUp}");
+    expect(screen.getByRole("radio", { name: "Rows" })).toBeChecked();
   });
 
-  it("is a landmark where it goes places, its item the page", () => {
-    render(<Capsule nav items={items} active="rows" onSelect={() => {}} ariaLabel="Sections" />);
+  it("is a landmark where it goes places, its item the page, Up and Down left to scroll it", async () => {
+    const heard = vi.fn();
+    render(<Capsule nav items={items} active="rows" onSelect={heard} ariaLabel="Sections" />);
     expect(screen.getByRole("navigation", { name: "Sections" })).toContainElement(screen.getByRole("button", { name: "Rows", current: "page" }));
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(heard).not.toHaveBeenCalled();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(heard).toHaveBeenCalledWith("grid");
   });
 
   it("can be reached while nothing is chosen", () => {
     render(<Capsule items={items} active={null} onSelect={() => {}} ariaLabel="Layout" />);
     expect(screen.getAllByRole("radio").map((one) => one.tabIndex)).toEqual([0, -1]);
   });
+});
+
+it("a slider whose label is not shown still has its name", () => {
+  render(<Slider inline hideLabel label="Opacity" value={40} onChange={() => {}} />);
+  expect(screen.getByRole("slider", { name: "Opacity" })).toHaveValue("40");
 });
 
 it("a popover opens from its trigger, and Escape gives the trigger its focus back", async () => {

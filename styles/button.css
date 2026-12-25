@@ -65,7 +65,7 @@
   color: var(--lm-accent);
 }
 
-.lm-btn--quiet-accent:hover {
+.lm-btn--quiet-accent:is(:hover, [aria-expanded="true"]) {
   color: var(--lm-fg-on-accent);
 }
 
@@ -80,6 +80,17 @@
   color: var(--lm-danger);
 }
 
+/* What cannot be undone, where the question is whether to: the consequence outweighs the way out. */
+.lm-btn--danger-fill {
+  --lm-bed: var(--lm-danger);
+  --lm-bed-hover: color-mix(in oklab, var(--lm-danger), var(--lm-media-fg) 14%);
+  color: var(--lm-bg);
+}
+
+.lm-btn--danger-fill:hover {
+  color: var(--lm-bg);
+}
+
 .lm-btn[data-on] {
   --lm-bed: var(--lm-accent-soft);
   --lm-bed-hover: var(--lm-accent-soft);
@@ -90,6 +101,11 @@
   color: var(--lm-accent-hover);
 }
 
+/* What it opened is still open. */
+.lm-btn[aria-expanded="true"] {
+  --lm-bed: var(--lm-bed-hover);
+}
+
 /* A tint and no blur: a blur is a compositor layer a button, and a page of them held 29 layers where this holds 5. */
 .lm-btn--on-media {
   --lm-bed: color-mix(in oklab, var(--lm-media-fg) 10%, transparent);
@@ -98,5 +114,23 @@
 }
 
 .lm-btn--on-media:hover {
+  color: var(--lm-media-fg);
+}
+
+/* Dark glass of its own, for the few controls on a picture that may be light: each is a layer to composite, so never a
+ * grid's. The glyph says it is on, as a tinted ground would not over a picture. */
+.lm-btn--glass,
+.lm-btn--glass[data-on] {
+  --lm-bed: var(--lm-float-tint);
+  --lm-bed-hover: color-mix(in oklab, var(--lm-float-tint), var(--lm-media-fg) 12%);
+}
+
+.lm-btn--glass {
+  --lm-bed-filter: var(--lm-float-filter);
+  --lm-bed-shadow: 0 0 0 1px color-mix(in oklab, var(--lm-media-fg) 8%, transparent), var(--lm-shadow-md);
+  color: var(--lm-media-fg);
+}
+
+.lm-btn--glass:hover {
   color: var(--lm-media-fg);
 }

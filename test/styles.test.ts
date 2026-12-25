@@ -12,8 +12,8 @@ const rules = sheets.flatMap(({ name, css }) => [...css.matchAll(/([^{}@;]+)\{([
 const all = sheets.map((s) => s.css).join("\n");
 const code = readdirSync(join(ROOT, "src")).map((file) => readFileSync(join(ROOT, "src", file), "utf8")).join("\n");
 
-const HOSTS_CLASSES = ["lm-bed", "lm-bed--row", "lm-field", "lm-on-media", "lm-select", "lm-well"];
-const HOSTS_KNOBS = ["--lm-panel-w", "--lm-scroll-inset"];
+const HOSTS_CLASSES = ["lm-bed", "lm-bed--row", "lm-field", "lm-lit", "lm-on-media", "lm-select", "lm-unseen", "lm-well"];
+const HOSTS_KNOBS = ["--lm-panel-w", "--lm-scroll-inset", "--lm-slider-label"];
 const COMPONENTS_KNOBS = ["--lm-plate-w", "--lm-plate-x", "--lm-scroll-h", "--lm-scroll-t", "--lm-swatch", "--lm-track", "--lm-well"];
 
 it("imports every sheet once, into the one layer", () => {
@@ -71,6 +71,11 @@ it("starts every bed from none, so a row's ground never reaches a button in it",
   const reset = rules.find((r) => r.name === "bed.css" && r.selector.startsWith(":where("))!;
   const read = [...new Set([...sheet("bed.css").matchAll(/var\((--lm-bed(?:-(?!skew)\w+)?),/g)].map((m) => m[1]))];
   expect(read.filter((name) => !reset.body.includes(`${name}: initial;`))).toEqual([]);
+});
+
+it("lays a chosen bed's plate over any ground its host gives it, at rest and under the pointer", () => {
+  const grounds = rules.filter((r) => r.name === "bed.css" && /background:/.test(r.body));
+  expect(grounds.map((r) => /var\(--lm-bed-lit, var\(--lm-bed/.test(r.body))).toEqual([true, true, true]);
 });
 
 it("leans by the one slant, no angle written elsewhere", () => {

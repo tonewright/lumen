@@ -78,10 +78,11 @@
   box-shadow: 0 0 0 2px var(--lm-accent-ring);
 }
 
-/* Label, track and reading on one line of a bar. */
+/* Label, track and reading on one line of a bar. Sliders under each other line up where `--lm-slider-label` says how wide
+ * their labels are. */
 .lm-slider--inline {
   display: grid;
-  grid-template-columns: auto var(--lm-track, 88px) auto;
+  grid-template-columns: var(--lm-slider-label, auto) var(--lm-track, 88px) auto;
   align-items: center;
   column-gap: var(--lm-sp-3);
 }
@@ -123,4 +124,17 @@
 .lm-slider--inline .lm-slider__thumb {
   width: 12px;
   height: 12px;
+}
+
+/* No label to give a column. */
+.lm-slider--inline.lm-slider--bare {
+  grid-template-columns: var(--lm-track, 88px) auto;
+}
+
+.lm-slider--inline.lm-slider--bare .lm-slider__track {
+  grid-column: 1;
+}
+
+.lm-slider--inline.lm-slider--bare .lm-slider__value {
+  grid-column: 2;
 }

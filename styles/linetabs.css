@@ -1,0 +1,50 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-linetabs {
+  display: flex;
+  gap: var(--lm-sp-5);
+}
+
+.lm-linetabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-sp-1);
+  padding-block: var(--lm-sp-1) var(--lm-sp-2);
+  color: var(--lm-media-fg-dim);
+  font-family: var(--lm-font-ui-small);
+  font-size: var(--lm-text-xs);
+  font-weight: var(--lm-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lm-linetabs__tab::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--lm-radius-full);
+  background: var(--lm-lit, var(--lm-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--lm-dur-slow) var(--lm-ease);
+}
+
+.lm-linetabs__tab:hover,
+.lm-linetabs__tab[aria-checked="true"] {
+  color: var(--lm-media-fg);
+}
+
+.lm-linetabs__tab[aria-checked="true"]::after {
+  transform: none;
+}
+
+.lm-linetabs__mark {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--lm-radius-full);
+  background: var(--lm-accent);
+}

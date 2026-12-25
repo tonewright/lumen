@@ -40,5 +40,5 @@ it("a prop is read with its type, its words and whether it can be left out", () 
   expect(offers.find((one) => one.name === "Capsule")!.props.find((prop) => prop.name === "items")).toMatchObject({ type: "readonly CapsuleItem<T>[]", optional: false });
   expect(offers.find((one) => one.name === "Checkbox")!.props.find((prop) => prop.name === "ariaLabel")!.type).toBe("string");
   expect(offers.find((one) => one.name === "Dot")).toMatchObject({ rest: true, props: [] });
-  expect(offers.filter((one) => one.part).map((one) => one.name).sort()).toEqual(["CapsuleItem", "StackItem", "TrafficLabels"]);
+  expect(offers.filter((one) => one.part).map((one) => one.name).sort()).toEqual(["CapsuleItem", "LineTab", "PageHead", "PanelFold", "StackItem", "TabsHead", "TitleHead", "TrafficLabels"]);
 });

@@ -11,6 +11,7 @@ Every value is in [`styles/tokens.css`](../styles/tokens.css), grouped by what i
 | Pale gold | has focus, is chosen, or is the surface's one primary action, and nothing else | `--lm-accent` and what follows from it |
 | Green, amber, red | is running; look here, nothing broke; cannot be undone | `--lm-live`, `--lm-warn`, `--lm-danger` |
 | One of six hues | this one, not that one: an outfit in a mix, the same in the manager and in the game | `--lm-series-1` to `-6` |
+| A light along an edge | is chosen, is on, or is where a picture is cut | `data-lit`, `.lm-lit`, `--lm-lit-*` |
 | Glass | floats over the page: a rail, a bar, a panel, a popover. Never glass inside glass | `.lm-glass`, `--lm-float-*` |
 | A ground that leans | can be pressed | the bed |
 | An upright ground | is a row of a list: a choice, a setting | the bed, `.lm-bed--row` |
@@ -31,11 +32,18 @@ ringed on focus with every other. Only a link or a button is lit under the point
 
 An `<input>` can hold no layer, so it goes inside a `.lm-field`.
 
+## The light
+
+`data-lit` on a bed lights its leading side and lays the chosen row's plate over whatever ground the bed has; to keep a
+ground of its own under the light, state it as `--lm-bed-lit`. The light is `--lm-lit`, else the accent, and what is
+inside takes it too, but for a capsule, which is always the accent. A part that is no bed wears `.lm-lit` and draws with
+the words at the top of [`lit.css`](../styles/lit.css).
+
 ## On a picture
 
 Only white reads over any picture. `.lm-on-media` on a surface turns the text, state
 and line colours under it to the picture's, and what stands on it needs no variant. A button alone on a picture is
-`variant="on-media"`, which brings its own tint.
+`variant="on-media"`, which brings its own tint, or `variant="glass"` where the picture may be light.
 
 ## For less
 

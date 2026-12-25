@@ -7,6 +7,8 @@ import { classes } from "./classes.js";
 
 export interface SliderProps {
   label: ReactNode;
+  /** Read out alone, of an inline one whose line says it already. */
+  hideLabel?: boolean;
   value: number;
   onChange: (value: number) => void;
   /** Hears the value let go on, for what is costly to apply. */
@@ -25,7 +27,7 @@ export interface SliderProps {
 }
 
 /** A value along a range, its reading beside its label. */
-export function Slider({ label, value, onChange, onChangeEnd, min = 0, max = 100, step = 1, format = String, disabled, inline, width = 88, className }: SliderProps) {
+export function Slider({ label, hideLabel, value, onChange, onChangeEnd, min = 0, max = 100, step = 1, format = String, disabled, inline, width = 88, className }: SliderProps) {
   const fill = inline && width === "fill";
   const track = inline ? ({ "--lm-track": fill ? "minmax(0, 1fr)" : `${width}px` } as CSSProperties) : undefined;
   return (
@@ -39,10 +41,10 @@ export function Slider({ label, value, onChange, onChangeEnd, min = 0, max = 100
       maxValue={max}
       step={step}
       isDisabled={disabled}
-      className={classes("lm-slider", inline && "lm-slider--inline", className)}
+      className={classes("lm-slider", inline && "lm-slider--inline", inline && hideLabel && "lm-slider--bare", className)}
     >
       <div className="lm-slider__head">
-        <Label className="lm-slider__label">{label}</Label>
+        <Label className={inline && hideLabel ? "lm-unseen" : "lm-slider__label"}>{label}</Label>
         <SliderOutput className="lm-slider__value lm-tnum">{({ state }) => format(state.values[0])}</SliderOutput>
       </div>
       <SliderTrack className="lm-slider__track">

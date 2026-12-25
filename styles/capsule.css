@@ -1,9 +1,10 @@
 /* SPDX-FileCopyrightText: 2026 stringwright
  * SPDX-License-Identifier: GPL-3.0-or-later */
 
-/* A track whose plate moves behind the labels, lit along its foot. */
+/* A track whose plate moves behind the labels, lit along its foot in the accent whatever it stands in. */
 
 .lm-capsule {
+  --lm-lit: var(--lm-accent);
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -59,7 +60,7 @@
   transform: translateX(var(--lm-plate-x, 0)) skewX(var(--lm-bed-skew));
   border-radius: var(--lm-radius-cut);
   background:
-    linear-gradient(to right, color-mix(in oklab, var(--lm-accent) 30%, transparent), var(--lm-accent) 50%, color-mix(in oklab, var(--lm-accent) 30%, transparent)) 0 100% / 100% 2px no-repeat,
+    var(--lm-lit-foot) 0 100% / 100% 2px no-repeat,
     var(--lm-plate);
   box-shadow: var(--lm-shadow-sm);
   transition: transform var(--lm-dur-slow) var(--lm-ease-spring), width var(--lm-dur-slow) var(--lm-ease-spring);

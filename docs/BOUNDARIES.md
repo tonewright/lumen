@@ -20,6 +20,8 @@ before this one, `lumen-archive`, has them. One comes back when a product wears 
 | How a button, a field, a slider or a tool looks and behaves | Lumen |
 | The slant, the corner, glass, the ring on focus | Lumen |
 | A control that knows what a mod, a character or a switch is | Timbre |
+| What a panel's head, foot and fold are | Lumen |
+| Where a panel stands, and moving and sizing it | Timbre |
 | Dialogs, menus, lists, tiles, the page's frame | Timbre's `src/design`, on Lumen's bed and tokens |
 | Which icons there are, and their names | Timbre, drawn by Lumen's `glyph` |
 | Colours of one vocabulary: code, an element, a rarity | whoever has the vocabulary |
@@ -35,8 +37,9 @@ names one in code.
 What `src/index.ts` exports, the colours by role, and of the styles:
 
 - the tokens;
-- classes for a user's own parts: `lm-bed`, `lm-bed--row`, `lm-field`, `lm-select`, `lm-well`, `lm-on-media`,
-  `lm-glyph`;
+- classes for a user's own parts: `lm-bed`, `lm-bed--row`, `lm-lit`, `lm-field`, `lm-select`, `lm-well`, `lm-on-media`,
+  `lm-glyph`, and `lm-unseen` for words a screen reader alone is told;
+- `rove` and `stopOf`, for the keyboard of a radio group of a user's own;
 - a component's classes, where the component itself does not fit: `lm-chip`, `lm-barbtn`, `lm-kbd`, `lm-switch`,
   `lm-choicelist`, and `lm-choice` and `lm-stack` with their parts.
 

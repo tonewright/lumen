@@ -31,7 +31,6 @@
   .lm-choice[data-focus-visible],
   .lm-colourpicker__thumb[data-focus-visible],
   .lm-field:focus-within,
-  .lm-panel--folded:focus-visible,
   .lm-scrub:focus-visible,
   .lm-slider__thumb[data-focus-visible],
   .lm-stack__pick:focus-visible,
@@ -40,6 +39,14 @@
   .lm-well:focus-visible {
     outline: 2px solid Highlight;
     outline-offset: 2px;
+  }
+
+  .lm-bed[data-lit]::before {
+    border-inline-start: var(--lm-lit-w) solid Highlight;
+  }
+
+  .lm-linetabs__tab[aria-checked="true"] {
+    color: Highlight;
   }
 
   .lm-capsule__item[aria-checked="true"],

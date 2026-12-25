@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import { BarButton } from "./Bar.js";
 import { IconEye, IconEyeOff } from "./glyph.js";
-import { Panel } from "./Panel.js";
+import { Panel, type PageHead } from "./Panel.js";
 
 /** A thing of a stack. */
 export type StackItem = {
@@ -34,7 +34,7 @@ export interface StackPanelProps {
   floor: { icon: ReactNode; label: ReactNode; hint?: ReactNode; title?: string };
   actions?: ReactNode;
   /** One item open in the panel's place. */
-  detail?: { head: ReactNode; body: ReactNode } | null;
+  detail?: { name: ReactNode; back: PageHead["back"]; body: ReactNode } | null;
   folded: boolean;
   onFold: (folded: boolean) => void;
   labels: { fold: string; unfold: string; hide: string; show: string };
@@ -44,7 +44,7 @@ export interface StackPanelProps {
 /** Things laid over each other on a floor, in a floating panel: each shown or hidden, one chosen, one opened. */
 export function StackPanel({ title, items, chosen, onChoose, onOpen, onShow, chosenLine, floor, actions, detail, folded, onFold, labels, className }: StackPanelProps) {
   return (
-    <Panel className={className} title={title} count={items.length} actions={actions} head={detail?.head} folded={folded} onFold={onFold} labels={labels}>
+    <Panel className={className} label={title} head={detail ? { title: detail.name, back: detail.back } : { title, count: items.length, actions }} fold={{ folded, onFold, labels }}>
       {detail ? (
         <div className="lm-stack__detail">{detail.body}</div>
       ) : (

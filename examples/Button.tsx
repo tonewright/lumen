@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button, buttonClass } from "@lumen/core";
 import { IconPlay, IconSearch } from "./icons.js";
 
-/** One accent a surface: its primary action. Danger is for what cannot be undone. */
+/** One accent a surface: its primary action. Danger is for what cannot be undone, filled where a question asks whether to. */
 export function Variants() {
   return (
     <>
@@ -13,6 +13,7 @@ export function Variants() {
       <Button>Open folder</Button>
       <Button variant="quiet-accent">Worn</Button>
       <Button variant="danger">Delete</Button>
+      <Button variant="danger-fill">Delete for good</Button>
       <Button disabled>Play</Button>
     </>
   );
@@ -54,6 +55,9 @@ export function OnPicture() {
         Play
       </Button>
       <Button variant="on-media" icon aria-label="Search the picture">
+        <IconSearch />
+      </Button>
+      <Button variant="glass" icon aria-label="Search a light picture">
         <IconSearch />
       </Button>
     </>

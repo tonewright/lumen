@@ -32,6 +32,15 @@
   white-space: nowrap;
 }
 
+/* No key yet: its outline, so a column of keys stays one. */
+.lm-kbd[data-empty] {
+  border-bottom-width: 1px;
+  border-style: dashed;
+  background: none;
+  box-shadow: none;
+  color: var(--lm-fg-faint);
+}
+
 /* The stroke is a rule, as an icon set writes it as an attribute, which only a rule beats. */
 .lm-glyph {
   flex: none;

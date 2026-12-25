@@ -7,7 +7,7 @@ import { IconBlend, IconBrush, IconImage, IconPlus } from "./icons.js";
 
 const LABELS = { fold: "Fold", unfold: "Layers", hide: "Hide", show: "Show" };
 
-/** Choose a layer for its opacity, hide one, or fold it all to a pill. */
+/** Choose a layer for its opacity, hide one, or fold it all to a bar. */
 export function OnPictureLayers() {
   const [chosen, setChosen] = useState("freckles");
   const [hidden, setHidden] = useState<string[]>([]);

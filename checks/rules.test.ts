@@ -46,7 +46,7 @@ it("no two modules need each other", () => {
 it("every component is offered, but the parts of others", () => {
   const offered = imports(files.find((f) => f.file === "src/index.ts")!.text).map((to) => to.slice(2, -3));
   const parts = files.filter((f) => f.folder === "src").map((f) => f.name.replace(/\.tsx?$/, "")).filter((name) => name !== "index" && !offered.includes(name));
-  expect(parts.sort()).toEqual(["Panel", "classes", "useElasticOverscroll", "useOverlayScroll"]);
+  expect(parts.sort()).toEqual(["classes", "useElasticOverscroll", "useOverlayScroll"]);
 });
 
 it("the package holds what it offers, and nothing of the workshop", () => {

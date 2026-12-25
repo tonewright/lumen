@@ -6,7 +6,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { ColourPicker, ScrubValue, Scroller, StackPanel, type StackItem } from "../src/index.js";
+import { ColourPicker, Panel, ScrubValue, Scroller, StackPanel, type StackItem } from "../src/index.js";
 
 describe("ScrubValue", () => {
   const shown = () => {
@@ -79,18 +79,48 @@ describe("StackPanel", () => {
     expect(screen.getAllByRole("button", { name: "Hide" }).map((one) => (one as HTMLButtonElement).disabled)).toEqual([false, true]);
   });
 
-  it("gives its place to the item that is open", () => {
-    panel({ detail: { head: "Ink", body: "Its settings" } });
+  it("gives its place to the item that is open, and its head the way back", async () => {
+    const back = vi.fn();
+    panel({ detail: { name: "Ink", back: { label: "Back", onClick: back }, body: "Its settings" } });
+    expect(screen.getByRole("heading")).toHaveTextContent("Ink");
     expect(screen.getByText("Its settings")).toBeInTheDocument();
     expect(screen.queryByRole("list")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(back).toHaveBeenCalledOnce();
   });
 
-  it("folds to a pill that says how many it holds", async () => {
+  it("folds to a bar that says how many it holds", async () => {
     const heard = panel({ folded: true });
     expect(screen.queryByRole("list")).toBeNull();
-    expect(screen.getByRole("button", { name: "Unfold" })).toHaveTextContent("Layers3");
+    expect(screen.getByRole("toolbar", { name: "Layers" })).toHaveTextContent("Layers 3");
     await userEvent.click(screen.getByRole("button", { name: "Unfold" }));
     expect(heard.onFold).toHaveBeenCalledWith(false);
+  });
+});
+
+describe("Panel", () => {
+  const tabs = [
+    { id: "parts" as const, label: "Parts", count: 12 },
+    { id: "issues" as const, label: "Issues", count: 0, marked: true },
+  ];
+
+  it("folds to the name and count of the list it shows", () => {
+    const fold = { folded: true, onFold: () => {}, labels: { fold: "Fold", unfold: "Unfold" } };
+    render(<Panel head={{ tabs, active: "issues", onSelect: () => {}, ariaLabel: "Lists" }} fold={fold}>Rows</Panel>);
+    expect(screen.getByRole("toolbar", { name: "Lists" })).toHaveTextContent("Issues 0");
+    expect(screen.queryByText("Rows")).toBeNull();
+  });
+
+  it("is moved by its head alone, and says nothing of it where it is not", () => {
+    const heard = vi.fn();
+    const { rerender } = render(<Panel head={{ title: "Parts" }} handle={{ onPointerDown: heard }}>Rows</Panel>);
+    fireEvent.pointerDown(screen.getByText("Rows"));
+    expect(heard).not.toHaveBeenCalled();
+    fireEvent.pointerDown(screen.getByRole("heading"));
+    expect(heard).toHaveBeenCalledOnce();
+    expect(document.querySelectorAll("[data-handle]")).toHaveLength(1);
+    rerender(<Panel head={{ title: "Parts" }}>Rows</Panel>);
+    expect(document.querySelector("[data-handle]")).toBeNull();
   });
 });
 

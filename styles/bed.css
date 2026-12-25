@@ -6,6 +6,7 @@
  *
  *   --lm-bed, --lm-bed-hover, --lm-bed-active   the ground in each state, a missing one the state's before it
  *   --lm-bed-mark                               a layer over the ground in every state, an edge lit along it
+ *   --lm-bed-lit                                the ground while `data-lit`, in every state (`lit.css`)
  *   --lm-bed-line, --lm-bed-shadow              its border and its shadow
  *   --lm-bed-filter, --lm-bed-inset             its backdrop filter and how far it stands from the box
  *
@@ -17,6 +18,7 @@
   --lm-bed-hover: initial;
   --lm-bed-active: initial;
   --lm-bed-mark: initial;
+  --lm-bed-lit: initial;
   --lm-bed-line: initial;
   --lm-bed-shadow: initial;
   --lm-bed-filter: initial;
@@ -43,7 +45,7 @@
   z-index: -1;
   border: var(--lm-bed-line, 0);
   border-radius: var(--lm-radius-cut);
-  background: var(--lm-bed-mark, none), var(--lm-bed, transparent);
+  background: var(--lm-bed-mark, none), var(--lm-bed-lit, var(--lm-bed, transparent));
   box-shadow: var(--lm-bed-shadow, none);
   -webkit-backdrop-filter: var(--lm-bed-filter, none);
   backdrop-filter: var(--lm-bed-filter, none);
@@ -61,13 +63,13 @@
 .lm-choice:hover::before,
 .lm-setting:hover::before,
 .lm-bed:is(a, button):not(:disabled):hover::before {
-  background: var(--lm-bed-mark, none), var(--lm-bed-hover, var(--lm-bed, transparent));
+  background: var(--lm-bed-mark, none), var(--lm-bed-lit, var(--lm-bed-hover, var(--lm-bed, transparent)));
 }
 
 .lm-btn:active::before,
 .lm-chip:active::before,
 .lm-bed:is(a, button):not(:disabled):active::before {
-  background: var(--lm-bed-mark, none), var(--lm-bed-active, var(--lm-bed-hover, var(--lm-bed, transparent)));
+  background: var(--lm-bed-mark, none), var(--lm-bed-lit, var(--lm-bed-active, var(--lm-bed-hover, var(--lm-bed, transparent))));
 }
 
 .lm-choice::before,
@@ -97,7 +99,8 @@
   }
 
   .lm-on-media .lm-btn:focus-visible::before,
-  .lm-btn--on-media:focus-visible::before {
+  .lm-btn--on-media:focus-visible::before,
+  .lm-btn--glass:focus-visible::before {
     outline-color: var(--lm-media-ring);
   }
 }

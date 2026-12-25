@@ -5,8 +5,9 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { modified } from "./classes.js";
 
 /** `accent` is a surface's one primary action, `quiet-accent` a chosen or lesser one, `danger` one that cannot be
- * undone, `on-media` one standing on a picture. */
-export type ButtonVariant = "plain" | "accent" | "quiet-accent" | "danger" | "on-media";
+ * undone, `danger-fill` the same where a question asks whether to, `on-media` one standing on a picture, `glass` one
+ * standing on a picture that may be light. */
+export type ButtonVariant = "plain" | "accent" | "quiet-accent" | "danger" | "danger-fill" | "on-media" | "glass";
 
 export interface ButtonRecipe {
   variant?: ButtonVariant;

@@ -28,7 +28,7 @@ motion. Then a page a component: each example live, its code to copy, and what e
 A tag is pinned, and npm builds it as it installs. There is no registry.
 
 ```json
-"@lumen/core": "git+https://github.com/tonewright/lumen.git#v0.12.0"
+"@lumen/core": "git+https://github.com/tonewright/lumen.git#v0.13.0"
 ```
 
 ```tsx

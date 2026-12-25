@@ -26,3 +26,8 @@ export function Keys() {
     </span>
   );
 }
+
+/** One with no key yet, for something that takes one. */
+export function NoKey() {
+  return <Kbd data-empty>Add</Kbd>;
+}

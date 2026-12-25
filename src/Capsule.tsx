@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2026 stringwright
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import { classes } from "./classes.js";
+import { rove, stopOf } from "./roving.js";
 
 export interface CapsuleItem<T extends string> {
   id: T;
@@ -46,19 +47,12 @@ export function Capsule<T extends string>({ items, active, onSelect, ariaLabel, 
     return () => watch.disconnect();
   }, [measure]);
 
-  const step = (e: KeyboardEvent) => {
-    const by = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!by) return;
-    e.preventDefault();
-    const at = items.findIndex((item) => item.id === active);
-    onSelect(items[(at + by + items.length) % items.length].id);
-  };
-
+  const stop = stopOf(items.findIndex((item) => item.id === active));
   const Frame = nav ? "nav" : "div";
   return (
-    <Frame ref={ref as Ref<HTMLDivElement>} className={classes("lm-capsule", inset ? "lm-capsule--inset" : "lm-capsule--float", className)} role={nav ? undefined : "radiogroup"} aria-label={ariaLabel} onKeyDown={step}>
+    <Frame ref={ref as Ref<HTMLDivElement>} className={classes("lm-capsule", inset ? "lm-capsule--inset" : "lm-capsule--float", className)} role={nav ? undefined : "radiogroup"} aria-label={ariaLabel}>
       {plate && <span className="lm-capsule__thumb" aria-hidden="true" style={{ "--lm-plate-x": `${plate.x}px`, "--lm-plate-w": `${plate.w}px` } as CSSProperties} />}
-      {items.map((item) => {
+      {items.map((item, i) => {
         const current = item.id === active;
         return (
           <button
@@ -70,8 +64,9 @@ export function Capsule<T extends string>({ items, active, onSelect, ariaLabel, 
             title={item.title}
             aria-checked={nav ? undefined : current}
             aria-current={nav && current ? "page" : undefined}
-            tabIndex={current || (active === null && item === items[0]) ? 0 : -1}
+            tabIndex={i === stop ? 0 : -1}
             onClick={() => onSelect(item.id)}
+            onKeyDown={(e) => rove(e, i, items.length, (next) => onSelect(items[next].id), nav)}
           >
             {item.label}
           </button>

@@ -1,0 +1,128 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--lm-sp-3);
+  height: 50px;
+  padding-block: 0;
+  padding-inline: 14px 10px;
+  border-radius: var(--lm-radius-cut);
+  font-size: var(--lm-text-sm);
+  white-space: nowrap;
+}
+
+.lm-toolbar svg {
+  flex: none;
+}
+
+.lm-toolbar__name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lm-accent);
+  font-size: var(--lm-text-base);
+  font-weight: var(--lm-weight-semibold);
+}
+
+.lm-toolbar__gap {
+  flex: none;
+  align-self: stretch;
+  width: 1px;
+  margin-block: 10px;
+  margin-inline: 2px;
+  background: var(--lm-line);
+}
+
+.lm-barbtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --lm-bed-hover: var(--lm-state-hover);
+  width: 30px;
+  height: 30px;
+  color: var(--lm-fg-muted);
+  transition: color var(--lm-dur-fast) var(--lm-ease);
+}
+
+.lm-barbtn[data-small] {
+  width: 26px;
+  height: 26px;
+}
+
+.lm-barbtn:hover:not(:disabled) {
+  color: var(--lm-fg);
+}
+
+.lm-barbtn[aria-pressed="true"],
+.lm-barbtn[aria-expanded="true"] {
+  --lm-bed: var(--lm-accent-soft);
+  --lm-bed-hover: var(--lm-accent-soft);
+  color: var(--lm-accent);
+}
+
+.lm-barbtn:disabled {
+  opacity: 0.35;
+}
+
+.lm-scrub {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-sp-2);
+  padding: 4px 2px;
+  border-radius: var(--lm-radius-xs);
+  font-size: var(--lm-text-sm);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.lm-scrub:hover .lm-scrub__value {
+  color: var(--lm-accent);
+}
+
+.lm-scrub:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--lm-accent-ring);
+}
+
+.lm-scrub__label,
+.lm-swatchinput__label {
+  color: var(--lm-fg-muted);
+}
+
+.lm-scrub__value {
+  color: var(--lm-fg);
+}
+
+.lm-swatchinput {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-sp-2);
+  font-size: var(--lm-text-sm);
+  cursor: pointer;
+}
+
+.lm-swatchinput__well {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--lm-swatch, transparent);
+  box-shadow: inset 0 0 0 1px var(--lm-line-subtle);
+}
+
+.lm-swatchinput__well input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lm-swatchinput:focus-within .lm-swatchinput__well {
+  box-shadow: 0 0 0 2px var(--lm-accent-ring);
+}

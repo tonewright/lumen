@@ -1,0 +1,51 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Last, for a person who asked for less: the host answers the system's setting, or its own, as `data-reduce-motion` and
+ * `data-reduce-transparency` on the root (`tokens.css` holds the second). */
+
+/* An instant, never none: React Aria keeps a closing popover until its animation says it ended. */
+:root[data-reduce-motion="on"] *,
+:root[data-reduce-motion="on"] *::before,
+:root[data-reduce-motion="on"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* A palette of the system's own drops grounds, blurs and shadows, so edges and focus are said by lines. */
+@media (forced-colors: active) {
+  .lm-glass,
+  .lm-capsule--float::before {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .lm-btn:focus-visible,
+  .lm-capsule__item:focus-visible,
+  .lm-chip:focus-visible,
+  .lm-choice[data-focus-visible],
+  .lm-colourpicker__thumb[data-focus-visible],
+  .lm-field:focus-within,
+  .lm-panel--folded:focus-visible,
+  .lm-scrub:focus-visible,
+  .lm-slider__thumb[data-focus-visible],
+  .lm-stack__pick:focus-visible,
+  .lm-swatchinput:focus-within,
+  .lm-switch[data-focus-visible],
+  .lm-well:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .lm-capsule__item[aria-checked="true"],
+  .lm-capsule__item[aria-current="page"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

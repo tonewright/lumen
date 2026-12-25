@@ -1,0 +1,45 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-traffic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.lm-traffic__light {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--lm-radius-full);
+  box-shadow: inset 0 0 0 0.5px var(--lm-traffic-line);
+  color: var(--lm-traffic-glyph);
+}
+
+.lm-traffic__light--close { background: var(--lm-traffic-close); }
+.lm-traffic__light--min { background: var(--lm-traffic-min); }
+.lm-traffic__light--zoom { background: var(--lm-traffic-zoom); }
+
+.lm-traffic__light:active {
+  filter: brightness(0.85);
+}
+
+.lm-traffic__light:focus-visible {
+  outline: 2px solid var(--lm-accent-ring);
+  outline-offset: 2px;
+}
+
+/* 8px in 12: an odd size leaves half a pixel at each side, which draws the glyph off centre. */
+.lm-traffic__glyph {
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  transition: opacity var(--lm-dur-fast) var(--lm-ease);
+}
+
+.lm-traffic:hover .lm-traffic__glyph {
+  opacity: 1;
+}

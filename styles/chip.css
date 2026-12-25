@@ -1,0 +1,56 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* A button among the sliders of a bar: its hairline is what says it can be pressed. */
+
+.lm-chip {
+  --lm-chip-line: var(--lm-line);
+  --lm-bed: color-mix(in oklab, var(--lm-fg) 4%, transparent);
+  --lm-bed-hover: var(--lm-state-hover);
+  --lm-bed-line: 1px solid var(--lm-chip-line);
+  --lm-bed-inset: -1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 30px;
+  padding: 0 calc(10px + var(--lm-bed-clear-sm));
+  border: 1px solid transparent;
+  font-size: var(--lm-text-sm);
+  color: var(--lm-fg);
+  white-space: nowrap;
+  transition: color var(--lm-dur-fast) var(--lm-ease);
+}
+
+.lm-chip svg {
+  flex: none;
+}
+
+.lm-chip[aria-expanded="true"] {
+  --lm-chip-line: var(--lm-line-strong);
+}
+
+.lm-chip:disabled {
+  opacity: 0.4;
+}
+
+.lm-chip--accent {
+  --lm-chip-line: color-mix(in oklab, var(--lm-accent) 35%, transparent);
+  --lm-bed: color-mix(in oklab, var(--lm-accent) 10%, transparent);
+  color: var(--lm-accent);
+}
+
+.lm-chip--danger {
+  --lm-chip-line: color-mix(in oklab, var(--lm-danger) 28%, transparent);
+  color: var(--lm-danger);
+}
+
+.lm-chip--quiet {
+  --lm-chip-line: transparent;
+  --lm-bed: transparent;
+  color: var(--lm-fg-muted);
+}
+
+.lm-chip:hover {
+  color: var(--lm-fg);
+}

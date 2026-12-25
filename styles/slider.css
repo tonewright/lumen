@@ -1,0 +1,126 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lm-sp-2);
+}
+
+.lm-slider[data-disabled] {
+  opacity: 0.4;
+}
+
+.lm-slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lm-sp-3);
+}
+
+.lm-slider__label {
+  color: var(--lm-fg);
+  font-size: var(--lm-text-base);
+  font-weight: var(--lm-weight-medium);
+  line-height: var(--lm-leading-snug);
+}
+
+.lm-slider__value {
+  color: var(--lm-fg-muted);
+  font-size: var(--lm-text-sm);
+}
+
+/* Never a flex container: React Aria moves the thumb by `translate(-50%, -50%)` from `top: 50%`, and a flex track has
+ * centred it already, which lifts it half its height off the groove. */
+.lm-slider__track {
+  position: relative;
+  height: 20px;
+  cursor: default;
+}
+
+.lm-slider__track::before,
+.lm-slider__fill {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--lm-radius-full);
+}
+
+.lm-slider__track::before {
+  content: "";
+  inset-inline: 0;
+  background: var(--lm-state-active);
+}
+
+.lm-slider__fill {
+  inset-inline-start: 0;
+  background: var(--lm-accent);
+}
+
+/* No `transform` here: it is React Aria's, and one of ours throws the thumb to the track's start. */
+.lm-slider__thumb {
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--lm-radius-full);
+  background: var(--lm-fg);
+  box-shadow: var(--lm-shadow-sm);
+  transition: box-shadow var(--lm-dur-fast) var(--lm-ease);
+}
+
+.lm-slider__thumb[data-dragging] {
+  box-shadow: var(--lm-shadow-sm), 0 0 0 6px var(--lm-accent-soft);
+}
+
+.lm-slider__thumb[data-focus-visible] {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--lm-accent-ring);
+}
+
+/* Label, track and reading on one line of a bar. */
+.lm-slider--inline {
+  display: grid;
+  grid-template-columns: auto var(--lm-track, 88px) auto;
+  align-items: center;
+  column-gap: var(--lm-sp-3);
+}
+
+.lm-slider--inline[data-fill] {
+  flex: 1;
+  min-width: 0;
+}
+
+.lm-slider--inline .lm-slider__head {
+  display: contents;
+}
+
+.lm-slider--inline .lm-slider__label {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--lm-fg-muted);
+  font-size: var(--lm-text-sm);
+  font-weight: var(--lm-weight-normal);
+}
+
+.lm-slider--inline .lm-slider__track {
+  grid-column: 2;
+  grid-row: 1;
+  height: 12px;
+}
+
+.lm-slider--inline .lm-slider__track::before {
+  background: var(--lm-line-strong);
+}
+
+.lm-slider--inline .lm-slider__value {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 2.5em;
+  color: var(--lm-fg);
+}
+
+.lm-slider--inline .lm-slider__thumb {
+  width: 12px;
+  height: 12px;
+}

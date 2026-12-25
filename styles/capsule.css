@@ -1,0 +1,93 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* A track whose plate moves behind the labels, lit along its foot. */
+
+.lm-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 42px;
+  padding: 4px;
+}
+
+/* The glass is the bed's, so it leans with the plate. */
+.lm-capsule--float {
+  --lm-bed: var(--lm-float-tint);
+  --lm-bed-line: 1px solid var(--lm-float-line);
+  --lm-bed-inset: -1px;
+  --lm-bed-filter: var(--lm-float-filter);
+  --lm-bed-shadow: var(--lm-shadow-lg);
+  border: 1px solid transparent;
+}
+
+.lm-capsule__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--lm-control-h);
+  padding: 0 var(--lm-sp-4);
+  border-radius: var(--lm-radius-cut);
+  font-size: var(--lm-text-base);
+  font-weight: var(--lm-weight-medium);
+  color: var(--lm-fg-muted);
+  white-space: nowrap;
+  transition: color var(--lm-dur-base) var(--lm-ease);
+}
+
+.lm-capsule__item:hover,
+.lm-capsule__item[aria-current="page"],
+.lm-capsule__item[aria-checked="true"] {
+  color: var(--lm-fg);
+}
+
+.lm-capsule__item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--lm-accent-ring);
+}
+
+.lm-capsule__thumb {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  /* physical: `--lm-plate-x` is measured with `offsetLeft`, which has no logical counterpart */
+  left: 0;
+  height: var(--lm-control-h);
+  width: var(--lm-plate-w, 0);
+  transform: translateX(var(--lm-plate-x, 0)) skewX(var(--lm-bed-skew));
+  border-radius: var(--lm-radius-cut);
+  background:
+    linear-gradient(to right, color-mix(in oklab, var(--lm-accent) 30%, transparent), var(--lm-accent) 50%, color-mix(in oklab, var(--lm-accent) 30%, transparent)) 0 100% / 100% 2px no-repeat,
+    var(--lm-plate);
+  box-shadow: var(--lm-shadow-sm);
+  transition: transform var(--lm-dur-slow) var(--lm-ease-spring), width var(--lm-dur-slow) var(--lm-ease-spring);
+}
+
+.lm-capsule--inset {
+  --lm-bed: var(--lm-state-hover);
+  height: auto;
+  padding: 3px;
+}
+
+.lm-capsule--inset .lm-capsule__item {
+  gap: 6px;
+  height: 26px;
+  padding-block: 0;
+  padding-inline: 10px;
+  border-radius: calc(var(--lm-radius-cut) - 1px);
+  font-size: var(--lm-text-sm);
+  font-weight: var(--lm-weight-normal);
+}
+
+.lm-capsule--inset .lm-capsule__item svg {
+  flex: none;
+}
+
+.lm-capsule--inset .lm-capsule__thumb {
+  top: 3px;
+  height: 26px;
+  border-radius: calc(var(--lm-radius-cut) - 1px);
+  box-shadow: 0 0 0 1px var(--lm-line-subtle);
+}

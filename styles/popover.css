@@ -1,0 +1,30 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-popover {
+  min-width: 200px;
+  padding: var(--lm-sp-1);
+  border-radius: var(--lm-radius-cut);
+  z-index: var(--lm-z-float);
+}
+
+/* By state: React Aria takes an animation that is always on for one that never ends, and keeps a closed panel. */
+.lm-popover[data-entering] {
+  animation: lm-rise-in var(--lm-dur-base) var(--lm-ease);
+}
+
+.lm-popover[data-exiting] {
+  animation: lm-sink-out var(--lm-dur-fast) var(--lm-ease);
+}
+
+.lm-popover__body {
+  outline: none;
+}
+
+@keyframes lm-rise-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+}
+
+@keyframes lm-sink-out {
+  to { opacity: 0; transform: translateY(4px) scale(0.98); }
+}

@@ -1,0 +1,60 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-settinglist {
+  display: flex;
+  flex-direction: column;
+}
+
+.lm-settinglist > * + * {
+  border-top: 1px solid var(--lm-line-subtle);
+}
+
+.lm-setting {
+  --lm-bed-hover: var(--lm-state-hover);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lm-sp-5);
+  min-height: var(--lm-setting-h);
+  padding: var(--lm-sp-4) var(--lm-gutter);
+}
+
+.lm-setting--stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--lm-sp-3);
+}
+
+@media (max-width: 760px) {
+  .lm-setting {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--lm-sp-3);
+  }
+}
+
+.lm-setting__label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lm-sp-1);
+  min-width: 0;
+  color: var(--lm-fg);
+  font-weight: var(--lm-weight-medium);
+}
+
+.lm-setting__hint {
+  max-width: 62ch;
+  color: var(--lm-fg-muted);
+  font-size: var(--lm-text-sm);
+  font-weight: var(--lm-weight-normal);
+  line-height: var(--lm-leading-normal);
+  text-wrap: pretty;
+}
+
+.lm-setting__control {
+  display: flex;
+  align-items: center;
+  gap: var(--lm-sp-2);
+  flex: none;
+}

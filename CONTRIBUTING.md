@@ -1,0 +1,64 @@
+# Contributing to Lumen
+
+**Status:** built, 2026-12-25. The checks a change passes, how it is tried in Timbre, how it is committed and released.
+
+Read [the rules](CLAUDE.md) and [what is whose](docs/BOUNDARIES.md), then search [the index](DECISIONS.md) for the
+subject. Keep one change on a branch. For two at once use a worktree: `git worktree add -b <topic> ../lumen-<topic>`,
+then `npm ci` in it.
+
+## Checks
+
+With Node 22.18 or later. While working, run the narrow test: `npx vitest run test/styles.test.ts`. Before a commit, all
+of these:
+
+```bash
+npm run build
+npm run check
+npm test
+```
+
+[The workflow](.github/workflows/check.yml) runs them on Windows and Linux.
+
+## Try it in Timbre
+
+Needed for a change of what is offered or of how anything looks. In a job of the Overtone repository:
+
+1. `npm pack` here, which builds first. A linked folder will not do: it brings a second copy of React's types.
+2. In its `apps/timbre`, `npm install --no-save <the .tgz>` takes that in the tag's place and leaves `package.json` as
+   it is. The packages must be the job's own: where `node_modules` is a link to the main checkout's, remove the link and
+   run `npm ci` first.
+3. `npx tsc --noEmit` says what the change breaks, and `/gallery.html` of `npm run dev` shows the rest. Vite keeps the
+   old styles until `node_modules/.vite` is gone.
+
+## Commits
+
+One commit holds one whole change with its tests and docs. Its subject is a Conventional Commit of at most 72
+characters: `type(scope): what is now true`. The type is `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`,
+`ci`, `chore` or `revert`; the scope is a component's or a doc's name, lowercased, and may be left out. Never `!`.
+
+The body says the cause, what looks different, what Timbre must change to take it, and what was left out. Then the
+trailers:
+
+| Trailer | On |
+| :--- | :--- |
+| `Bumps` | a change that is released, with the version (`lumen <version>`) |
+| `Issue`, `Regressed-by` | a change that answers one |
+| `Reviewed` | every commit, last: the reviews that took place, and only those |
+
+No attribution lines.
+
+## Release
+
+A release is a tag, which is what Timbre pins. In this order:
+
+1. The change moves `version` in `package.json`: the middle number where Timbre must change a line of its own, the last
+   where it need not. Its commit is finished, reviews and all, as the pin holds its hash.
+2. With the owner's word it goes to `main`, then `git tag v<version>` and push the tag. The workflow fails where the tag
+   is not the version.
+3. Overtone takes it in one change: the tag in `apps/timbre/package.json`, `npm install` there for the lock, and
+   `dist/colours.h` copied over the overlay's `lumen.h`. Tests there refuse one without the other.
+
+## Licence
+
+A contribution is under [GPL-3.0-or-later](LICENSE). Code moved from elsewhere keeps its notices, and its commit names
+the project and revision.

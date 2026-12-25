@@ -1,0 +1,52 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The grounds a host's own text field and closed list wear. The input goes inside `.lm-field`: an `<input>` holds no
+ * layer of its own to lean. */
+
+.lm-field {
+  --lm-bed: var(--lm-state-hover);
+  --lm-bed-hover: var(--lm-state-active);
+  display: flex;
+  align-items: center;
+  gap: var(--lm-sp-2);
+  height: var(--lm-control-h);
+  padding: 0 calc(var(--lm-sp-3) + var(--lm-bed-clear));
+  color: var(--lm-fg-muted);
+}
+
+.lm-field:focus-within {
+  --lm-bed: var(--lm-state-active);
+  --lm-bed-shadow: 0 0 0 2px var(--lm-accent-ring);
+}
+
+.lm-select {
+  --lm-bed: var(--lm-state-hover);
+  --lm-bed-hover: var(--lm-state-active);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lm-sp-2);
+  min-width: 0;
+  height: var(--lm-control-h);
+  padding-block: 0;
+  padding-inline: calc(var(--lm-sp-3) + var(--lm-bed-clear)) calc(var(--lm-sp-2) + var(--lm-bed-clear));
+  border: none;
+  color: var(--lm-fg);
+  font-size: var(--lm-text-base);
+  text-align: start;
+}
+
+.lm-select[disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.lm-select[aria-expanded="true"] {
+  --lm-bed: var(--lm-state-active);
+}
+
+.lm-select > svg {
+  flex: none;
+  color: var(--lm-fg-faint);
+}

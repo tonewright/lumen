@@ -1,0 +1,39 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lm-sp-3);
+  min-height: 320px;
+  padding: var(--lm-sp-12) var(--lm-sp-6);
+  text-align: center;
+}
+
+.lm-empty__art {
+  margin-bottom: var(--lm-sp-1);
+  color: var(--lm-fg-faint);
+  opacity: 0.55;
+}
+
+.lm-empty__title {
+  color: var(--lm-fg-muted);
+  font-size: var(--lm-text-md);
+  font-weight: var(--lm-weight-normal);
+}
+
+.lm-empty__body {
+  max-width: 44ch;
+  color: var(--lm-fg-faint);
+  font-size: var(--lm-text-sm);
+  text-wrap: pretty;
+}
+
+.lm-empty__actions {
+  display: flex;
+  gap: var(--lm-sp-2);
+  margin-top: var(--lm-sp-3);
+}

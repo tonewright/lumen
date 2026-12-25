@@ -1,0 +1,119 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Element defaults, for an application rather than a document: no text selection, no pointer cursor. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--lm-bg);
+  color: var(--lm-fg);
+  font-family: var(--lm-font-ui);
+  font-size: var(--lm-text-base);
+  font-weight: var(--lm-weight-normal);
+  line-height: var(--lm-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  cursor: default;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: default;
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lm-accent-ring);
+  outline-offset: 2px;
+  border-radius: var(--lm-radius-xs);
+}
+
+/* A slim bar. Chromium goes by these two and then ignores `::-webkit-scrollbar`; the rest is for a WebKit that has not
+ * got them: 4px wide in a 10px gutter that is kept while it is hidden, so nothing moves as it shows. */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lm-line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--lm-radius-full);
+  background: transparent;
+  background-clip: content-box;
+}
+
+:hover::-webkit-scrollbar-thumb {
+  background: var(--lm-line-strong);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--lm-fg-faint);
+  background-clip: content-box;
+}
+
+/* Digits that stand in a column or change in place. */
+.lm-tnum {
+  font-variant-numeric: tabular-nums;
+}

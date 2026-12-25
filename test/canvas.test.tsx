@@ -1,0 +1,130 @@
+// SPDX-FileCopyrightText: 2026 stringwright
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// @vitest-environment happy-dom
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { ColourPicker, ScrubValue, Scroller, StackPanel, type StackItem } from "../src/index.js";
+
+describe("ScrubValue", () => {
+  const shown = () => {
+    const heard: string[] = [];
+    render(<ScrubValue label="Size" value={50} min={0} max={100} step={5} format={(v) => `${v} px`} onChange={(v) => heard.push(`now ${v}`)} onChangeEnd={(v) => heard.push(`end ${v}`)} />);
+    const slider = screen.getByRole("slider", { name: "Size" });
+    slider.setPointerCapture = () => {};
+    return { heard, slider };
+  };
+
+  it("follows a drag in steps, held to its ends, and says once where it was let go", () => {
+    const { heard, slider } = shown();
+    fireEvent.pointerDown(slider, { clientX: 0, pointerId: 1 });
+    fireEvent.pointerMove(slider, { clientX: 21 });
+    fireEvent.pointerMove(slider, { clientX: 22 });
+    fireEvent.pointerMove(slider, { clientX: 900 });
+    fireEvent.pointerUp(slider);
+    expect(heard).toEqual(["now 60", "now 100", "end 100"]);
+  });
+
+  it("takes a click for no change", () => {
+    const { heard, slider } = shown();
+    fireEvent.pointerDown(slider, { clientX: 0, pointerId: 1 });
+    fireEvent.pointerUp(slider);
+    expect(heard).toEqual([]);
+  });
+
+  it("steps by the arrows, ten at once with Shift", () => {
+    const { heard, slider } = shown();
+    fireEvent.keyDown(slider, { key: "ArrowUp" });
+    fireEvent.keyDown(slider, { key: "ArrowLeft", shiftKey: true });
+    expect(heard).toEqual(["now 55", "end 55", "now 0", "end 0"]);
+  });
+});
+
+it("a colour picker keeps the hue of a colour gone grey", () => {
+  render(<Held />);
+  const hue = () => screen.getByRole<HTMLInputElement>("slider", { name: /hue/i }).value;
+  const before = hue();
+  fireEvent.change(screen.getAllByRole("slider", { name: /colou?r picker/i })[0], { target: { value: "0" } });
+  expect(screen.getByRole<HTMLInputElement>("textbox").value).toBe("#CCCCCC");
+  expect(hue()).toBe(before);
+});
+
+function Held() {
+  const [hex, setHex] = useState("#3366cc");
+  return <ColourPicker label="Ink" value={hex} onChange={setHex} />;
+}
+
+describe("StackPanel", () => {
+  const items: StackItem[] = [
+    { id: "ink", thumb: null, name: "Ink", shown: true },
+    { id: "wash", thumb: null, name: "Wash", shown: false },
+    { id: "odd", thumb: null, name: "Odd", shown: true, hides: false },
+  ];
+  const labels = { fold: "Fold", unfold: "Unfold", hide: "Hide", show: "Show" };
+  const panel = (more: Partial<Parameters<typeof StackPanel>[0]> = {}) => {
+    const heard = { onChoose: vi.fn(), onOpen: vi.fn(), onShow: vi.fn(), onFold: vi.fn() };
+    render(<StackPanel title="Layers" items={items} chosen="wash" chosenLine="Opacity" floor={{ icon: null, label: "The mod's own" }} folded={false} labels={labels} {...heard} {...more} />);
+    return heard;
+  };
+
+  it("chooses, opens and shows an item, and leaves one alone that cannot be hidden", async () => {
+    const heard = panel();
+    await userEvent.dblClick(screen.getByRole("button", { name: "Ink" }));
+    await userEvent.click(screen.getByRole("button", { name: "Show" }));
+    expect(heard.onChoose).toHaveBeenCalledWith("ink");
+    expect(heard.onOpen).toHaveBeenCalledExactlyOnceWith("ink");
+    expect(heard.onShow).toHaveBeenCalledExactlyOnceWith("wash", true);
+    expect(screen.getAllByRole("button", { name: "Hide" }).map((one) => (one as HTMLButtonElement).disabled)).toEqual([false, true]);
+  });
+
+  it("gives its place to the item that is open", () => {
+    panel({ detail: { head: "Ink", body: "Its settings" } });
+    expect(screen.getByText("Its settings")).toBeInTheDocument();
+    expect(screen.queryByRole("list")).toBeNull();
+  });
+
+  it("folds to a pill that says how many it holds", async () => {
+    const heard = panel({ folded: true });
+    expect(screen.queryByRole("list")).toBeNull();
+    expect(screen.getByRole("button", { name: "Unfold" })).toHaveTextContent("Layers3");
+    await userEvent.click(screen.getByRole("button", { name: "Unfold" }));
+    expect(heard.onFold).toHaveBeenCalledWith(false);
+  });
+});
+
+describe("Scroller", () => {
+  const sized = (el: HTMLElement, clientHeight: number, scrollHeight: number) => {
+    Object.defineProperties(el, { clientHeight: { value: clientHeight }, scrollHeight: { value: scrollHeight } });
+    return el;
+  };
+
+  it("tells its host of a scroll as well as its thumb", () => {
+    const heard = vi.fn();
+    render(<Scroller data-testid="s" onScroll={heard} />);
+    fireEvent.scroll(screen.getByTestId("s"));
+    expect(heard).toHaveBeenCalledOnce();
+    expect(screen.getByTestId("s").dataset.scrolling).toBe("true");
+  });
+
+  it("gives past its end, but not where all of it is in sight or less motion is asked", () => {
+    render(
+      <>
+        <Scroller data-testid="long" />
+        <Scroller data-testid="short" />
+      </>,
+    );
+    const pulled = (el: HTMLElement) => {
+      fireEvent.wheel(el, { deltaY: -96 });
+      return el.style.transform;
+    };
+    const long = sized(screen.getByTestId("long"), 100, 400);
+    expect(pulled(sized(screen.getByTestId("short"), 100, 100))).toBe("");
+    document.documentElement.dataset.reduceMotion = "on";
+    expect(pulled(long)).toBe("");
+    delete document.documentElement.dataset.reduceMotion;
+    expect(pulled(long)).toBe("translate3d(0, 48px, 0)");
+    expect((long.firstElementChild as HTMLElement).style.transform).toBe("translate3d(0, -48px, 0)");
+  });
+});

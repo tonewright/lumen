@@ -1,0 +1,116 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-toolrail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 52px;
+  padding: 6px;
+  border-radius: var(--lm-radius-cut);
+  transition: opacity var(--lm-dur-fast) var(--lm-ease);
+}
+
+.lm-toolrail[data-quiet] {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.lm-toolrail[data-quiet]:hover,
+.lm-toolrail[data-quiet]:focus-within {
+  opacity: 1;
+}
+
+.lm-toolrail__slot {
+  position: relative;
+  display: flex;
+}
+
+.lm-toolrail__tool {
+  --lm-bed-hover: var(--lm-state-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--lm-fg-muted);
+  transition: color var(--lm-dur-fast) var(--lm-ease);
+}
+
+.lm-toolrail__tool:hover {
+  color: var(--lm-fg);
+}
+
+.lm-toolrail__tool[aria-pressed="true"] {
+  --lm-bed: var(--lm-accent-soft);
+  --lm-bed-hover: var(--lm-accent-soft);
+  color: var(--lm-accent);
+}
+
+.lm-toolrail__tool:disabled {
+  opacity: 0.35;
+}
+
+.lm-toolrail__tip {
+  position: absolute;
+  z-index: var(--lm-z-float);
+  inset-inline-start: calc(100% + var(--lm-sp-3));
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  gap: var(--lm-sp-2);
+  padding: 5px 9px;
+  border: 1px solid var(--lm-line);
+  border-radius: var(--lm-radius-cut);
+  background: var(--lm-surface-overlay);
+  box-shadow: var(--lm-shadow-md);
+  color: var(--lm-fg);
+  font-size: var(--lm-text-sm);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lm-toolrail__tool:hover + .lm-toolrail__tip,
+.lm-toolrail__tool:focus-visible + .lm-toolrail__tip {
+  display: flex;
+}
+
+.lm-toolrail__says {
+  color: var(--lm-fg-muted);
+}
+
+.lm-toolrail__gap {
+  flex: none;
+  width: 28px;
+  height: 1px;
+  margin-block: 4px;
+  background: var(--lm-line);
+}
+
+.lm-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--lm-radius-full);
+}
+
+.lm-well__fill {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--lm-radius-full);
+  background: var(--lm-well, transparent);
+  box-shadow: 0 0 0 2px var(--lm-surface), 0 0 0 3.5px var(--lm-line-strong);
+}
+
+.lm-well[aria-expanded="true"] .lm-well__fill,
+.lm-well:focus-visible .lm-well__fill {
+  box-shadow: 0 0 0 2px var(--lm-surface), 0 0 0 3.5px var(--lm-accent);
+}
+
+.lm-well:focus-visible {
+  outline: none;
+}

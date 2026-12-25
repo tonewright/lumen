@@ -1,0 +1,101 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-btn {
+  --lm-bed-hover: var(--lm-state-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lm-sp-2);
+  flex: none;
+  height: var(--lm-control-h);
+  padding: 0 calc(var(--lm-sp-3) + var(--lm-bed-clear));
+  font-size: var(--lm-text-base);
+  font-weight: var(--lm-weight-medium);
+  color: var(--lm-fg-muted);
+  white-space: nowrap;
+  transition: color var(--lm-dur-fast) var(--lm-ease), opacity var(--lm-dur-fast) var(--lm-ease), transform var(--lm-dur-base) var(--lm-ease-spring);
+}
+
+/* A press gives a little and keeps the hover's ground, which stays legible on any picture. */
+.lm-btn:active:not([disabled], [aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+.lm-btn:hover {
+  color: var(--lm-fg);
+}
+
+.lm-btn[disabled],
+.lm-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.lm-btn--icon {
+  width: var(--lm-control-h);
+  padding: 0;
+}
+
+.lm-btn--sm {
+  height: var(--lm-control-h-sm);
+  padding: 0 calc(var(--lm-sp-2) + var(--lm-bed-clear-sm));
+  font-size: var(--lm-text-sm);
+}
+
+.lm-btn--sm.lm-btn--icon {
+  width: var(--lm-control-h-sm);
+}
+
+.lm-btn--accent {
+  --lm-bed: var(--lm-accent);
+  --lm-bed-hover: var(--lm-accent-hover);
+  color: var(--lm-fg-on-accent);
+  font-weight: var(--lm-weight-semibold);
+}
+
+.lm-btn--accent:hover {
+  color: var(--lm-fg-on-accent);
+}
+
+.lm-btn--quiet-accent {
+  --lm-bed: var(--lm-accent-soft);
+  --lm-bed-hover: var(--lm-accent);
+  color: var(--lm-accent);
+}
+
+.lm-btn--quiet-accent:hover {
+  color: var(--lm-fg-on-accent);
+}
+
+/* Red on a faint red ground, so it reads as a button on any surface. */
+.lm-btn--danger {
+  --lm-bed: var(--lm-danger-soft);
+  --lm-bed-hover: color-mix(in oklab, var(--lm-danger) 26%, transparent);
+  color: var(--lm-danger);
+}
+
+.lm-btn--danger:hover {
+  color: var(--lm-danger);
+}
+
+.lm-btn[data-on] {
+  --lm-bed: var(--lm-accent-soft);
+  --lm-bed-hover: var(--lm-accent-soft);
+  color: var(--lm-accent);
+}
+
+.lm-btn[data-on]:hover {
+  color: var(--lm-accent-hover);
+}
+
+/* A tint and no blur: a blur is a compositor layer a button, and a page of them held 29 layers where this holds 5. */
+.lm-btn--on-media {
+  --lm-bed: color-mix(in oklab, var(--lm-media-fg) 10%, transparent);
+  --lm-bed-hover: color-mix(in oklab, var(--lm-media-fg) 18%, transparent);
+  color: var(--lm-media-fg);
+}
+
+.lm-btn--on-media:hover {
+  color: var(--lm-media-fg);
+}

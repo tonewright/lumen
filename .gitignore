@@ -1,0 +1,14 @@
+# Packages and builds
+node_modules/
+/dist/
+*.tgz
+
+# A run's output stays on the machine that made it
+*.log
+
+# Machine settings
+/.vscode/
+/.idea/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

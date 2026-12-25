@@ -1,0 +1,103 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The bed: the leaning ground a control is drawn on, a layer behind its upright label. A control states its ground here
+ * and never as `background`, and a host's own part joins with `.lm-bed`.
+ *
+ *   --lm-bed, --lm-bed-hover, --lm-bed-active   the ground in each state, a missing one the state's before it
+ *   --lm-bed-mark                               a layer over the ground in every state, an edge lit along it
+ *   --lm-bed-line, --lm-bed-shadow              its border and its shadow
+ *   --lm-bed-filter, --lm-bed-inset             its backdrop filter and how far it stands from the box
+ *
+ * A row of a list stands upright: a choice, a setting, a stack's, and a host's own with `.lm-bed--row`. */
+
+/* Custom properties inherit: each bed starts from none, so a chosen row's ground never reaches the button inside it. */
+:where(.lm-btn, .lm-capsule, .lm-chip, .lm-toolrail__tool, .lm-barbtn, .lm-stack__row, .lm-field, .lm-select, .lm-switch, .lm-choice, .lm-setting, .lm-bed) {
+  --lm-bed: initial;
+  --lm-bed-hover: initial;
+  --lm-bed-active: initial;
+  --lm-bed-mark: initial;
+  --lm-bed-line: initial;
+  --lm-bed-shadow: initial;
+  --lm-bed-filter: initial;
+  --lm-bed-inset: initial;
+  position: relative;
+  isolation: isolate;
+}
+
+.lm-btn::before,
+.lm-capsule::before,
+.lm-chip::before,
+.lm-toolrail__tool::before,
+.lm-barbtn::before,
+.lm-stack__row::before,
+.lm-field::before,
+.lm-select::before,
+.lm-switch::before,
+.lm-choice::before,
+.lm-setting::before,
+.lm-bed::before {
+  content: "";
+  position: absolute;
+  inset: var(--lm-bed-inset, 0);
+  z-index: -1;
+  border: var(--lm-bed-line, 0);
+  border-radius: var(--lm-radius-cut);
+  background: var(--lm-bed-mark, none), var(--lm-bed, transparent);
+  box-shadow: var(--lm-bed-shadow, none);
+  -webkit-backdrop-filter: var(--lm-bed-filter, none);
+  backdrop-filter: var(--lm-bed-filter, none);
+  transform: skewX(var(--lm-bed-skew));
+  transition: background-color var(--lm-dur-fast) var(--lm-ease);
+  pointer-events: none;
+}
+
+.lm-btn:hover::before,
+.lm-chip:hover::before,
+.lm-toolrail__tool:hover::before,
+.lm-barbtn:hover:not(:disabled)::before,
+.lm-field:hover::before,
+.lm-select:hover::before,
+.lm-choice:hover::before,
+.lm-setting:hover::before,
+.lm-bed:is(a, button):not(:disabled):hover::before {
+  background: var(--lm-bed-mark, none), var(--lm-bed-hover, var(--lm-bed, transparent));
+}
+
+.lm-btn:active::before,
+.lm-chip:active::before,
+.lm-bed:is(a, button):not(:disabled):active::before {
+  background: var(--lm-bed-mark, none), var(--lm-bed-active, var(--lm-bed-hover, var(--lm-bed, transparent)));
+}
+
+.lm-choice::before,
+.lm-setting::before,
+.lm-stack__row::before,
+.lm-bed--row::before {
+  transform: none;
+}
+
+/* The ring leans with the ground. */
+@media not (forced-colors: active) {
+  .lm-btn:focus-visible,
+  .lm-chip:focus-visible,
+  .lm-toolrail__tool:focus-visible,
+  .lm-barbtn:focus-visible,
+  .lm-bed:focus-visible {
+    outline: none;
+  }
+
+  .lm-btn:focus-visible::before,
+  .lm-chip:focus-visible::before,
+  .lm-toolrail__tool:focus-visible::before,
+  .lm-barbtn:focus-visible::before,
+  .lm-bed:focus-visible::before {
+    outline: 2px solid var(--lm-accent-ring);
+    outline-offset: 2px;
+  }
+
+  .lm-on-media .lm-btn:focus-visible::before,
+  .lm-btn--on-media:focus-visible::before {
+    outline-color: var(--lm-media-ring);
+  }
+}

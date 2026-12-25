@@ -1,0 +1,30 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* What floats over a page: a tool rail, a bar, a panel, a popover. Never glass inside glass. */
+.lm-glass {
+  border: 1px solid var(--lm-float-line);
+  background: var(--lm-float-tint);
+  box-shadow: var(--lm-shadow-lg);
+  -webkit-backdrop-filter: var(--lm-float-filter);
+  backdrop-filter: var(--lm-float-filter);
+}
+
+/* A surface whose ground is a picture: what stands on it takes the picture's colours by the roles it already reads. */
+.lm-on-media {
+  color: var(--lm-media-fg);
+
+  --lm-fg: var(--lm-media-fg);
+  --lm-fg-muted: var(--lm-media-fg-dim);
+  --lm-fg-faint: var(--lm-media-fg-faint);
+  --lm-state-hover: var(--lm-media-hover);
+  --lm-state-active: var(--lm-media-active);
+  --lm-line: var(--lm-media-line);
+  --lm-line-subtle: var(--lm-media-line);
+  --lm-accent-ring: var(--lm-media-ring);
+}
+
+.lm-on-media :focus-visible,
+.lm-on-media:focus-visible {
+  outline-color: var(--lm-media-ring);
+}

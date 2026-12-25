@@ -1,0 +1,33 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* All of Lumen, in one cascade layer, so a host's unlayered rule wins at any specificity. The order is fixed: `bed`
+ * before the controls that shape it. */
+
+@import "./tokens.css" layer(lumen);
+@import "./base.css" layer(lumen);
+@import "./glass.css" layer(lumen);
+@import "./bed.css" layer(lumen);
+
+@import "./button.css" layer(lumen);
+@import "./capsule.css" layer(lumen);
+@import "./chip.css" layer(lumen);
+@import "./field.css" layer(lumen);
+@import "./switch.css" layer(lumen);
+@import "./choice.css" layer(lumen);
+@import "./slider.css" layer(lumen);
+@import "./marks.css" layer(lumen);
+
+@import "./setting.css" layer(lumen);
+@import "./empty.css" layer(lumen);
+@import "./scroller.css" layer(lumen);
+@import "./traffic.css" layer(lumen);
+@import "./popover.css" layer(lumen);
+
+@import "./rail.css" layer(lumen);
+@import "./bar.css" layer(lumen);
+@import "./colour.css" layer(lumen);
+@import "./panel.css" layer(lumen);
+@import "./stack.css" layer(lumen);
+
+@import "./calm.css" layer(lumen);

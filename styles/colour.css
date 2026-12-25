@@ -1,0 +1,77 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-colourpicker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* The square's and the bar's gradients are React Aria's, painted from the colour. */
+.lm-colourpicker__area {
+  width: 100%;
+  height: 160px;
+  border-radius: calc(var(--lm-radius-control) + 2px);
+}
+
+.lm-colourpicker__hue {
+  width: 100%;
+}
+
+.lm-colourpicker__track {
+  height: 12px;
+  border-radius: 6px;
+}
+
+.lm-colourpicker__thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--lm-media-fg);
+  border-radius: var(--lm-radius-full);
+  box-shadow: 0 0 0 1px var(--lm-media-rim);
+}
+
+.lm-colourpicker__track .lm-colourpicker__thumb {
+  top: 50%;
+}
+
+.lm-colourpicker__thumb[data-focus-visible] {
+  box-shadow: 0 0 0 2px var(--lm-accent-ring);
+}
+
+.lm-colourpicker__row {
+  display: flex;
+  align-items: center;
+  gap: var(--lm-sp-2);
+}
+
+.lm-colourpicker__swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--lm-line-subtle);
+}
+
+.lm-colourpicker__field {
+  flex: 1;
+  min-width: 0;
+}
+
+.lm-colourpicker__hex {
+  width: 100%;
+  height: 30px;
+  padding-inline: 10px;
+  border: 1px solid var(--lm-line);
+  border-radius: var(--lm-radius-control);
+  background: color-mix(in oklab, var(--lm-fg) 4%, transparent);
+  color: var(--lm-fg);
+  font-family: var(--lm-font-mono);
+  font-size: var(--lm-text-sm);
+  text-transform: uppercase;
+}
+
+.lm-colourpicker__hex:focus {
+  outline: none;
+  border-color: var(--lm-accent);
+}

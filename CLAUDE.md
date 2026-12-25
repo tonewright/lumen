@@ -57,6 +57,7 @@ names and imports, and the docs' status, length, links and index.
   [CONTRIBUTING](CONTRIBUTING.md)'s.
 - Nothing here builds against Timbre, so a change of what is offered is tried in Timbre before it is released
   ([how](CONTRIBUTING.md#try-it-in-timbre)).
+- What is offered has an example, which the showcase draws and prints ([how](CONTRIBUTING.md#show-it)).
 - A change of how something looks is looked at, in the showcase and in Timbre's gallery, and its commit says what moved.
 - A substantial change is reviewed for code, architecture and performance by somebody who did not write it, once a first
   diff works; a small one in place. Its commit names only the reviews that took place.

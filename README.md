@@ -2,61 +2,63 @@
 
 **Status:** built, 2026-12-25. Private: the look Timbre and Overtone share, and the controls Timbre draws in it.
 
-Lumen is one dark look for two products: [Timbre](https://github.com/tonewright/overtone), a mod manager in a web view,
-and Overtone's overlay, drawn with Dear ImGui inside a game. Timbre wears its styles and React components. The overlay
-wears its colours, as numbers. It has one theme and one brand, and nothing in it is there for anyone else.
+![A paint page in Lumen: a rail of tools, a bar and a panel of layers, all glass, over a picture of mountains at dusk](docs/images/lumen.webp)
 
-Its idea is that the artwork is the colour on screen. What floats is glass, what is pressed leans, everything at rest is
-grey, and one pale gold is left to say what has focus, what is chosen and what to do next ([LOOK](docs/LOOK.md)).
+**The artwork is the colour on screen.** What floats is glass, what is pressed leans, everything at rest is grey, and one
+pale gold is left to say what has focus, what is chosen and what to do next.
 
-## Use it
+Lumen is that look, once, for two products: [Timbre](https://github.com/tonewright/overtone), a mod manager in a web
+view, which wears its styles and React components, and Overtone's overlay, drawn inside a game, which wears its colours.
+It has one dark theme, and nothing in it is there for anyone else.
 
-There is no registry. A user pins a tag, which npm builds as it installs:
-
-```json
-"@lumen/core": "git+https://github.com/tonewright/lumen.git#v<version>"
-```
-
-```tsx
-import { Button, glyph } from "@lumen/core";
-import "@lumen/core/styles.css";
-
-<Button variant="accent">Play</Button>;
-```
-
-| Import | Holds |
-| :--- | :--- |
-| `@lumen/core` | the components, `buttonClass`, and `glyph`, which draws a Lucide icon in the look's stroke |
-| `@lumen/core/styles.css` | every style, in the cascade layer `lumen`, which a user's unlayered rules beat |
-| `@lumen/core/colours.json` | every colour in the W3C's Design Tokens format |
-| `@lumen/core/colours.h` | the same as `0xRRGGBBAA` macros, for C and C++ |
-
-The page says what a person asked for on its root: `data-reduce-motion="on"` and `data-reduce-transparency="on"`. Lumen
-does not ask the system.
-
-## Build and look at it
+## See it
 
 With Node 22.18 or later:
 
 ```bash
 npm ci
-npm test
-npm run dev    # every component on one page, at http://localhost:5273
+npm run dev    # http://localhost:5273
 ```
 
-## Find your way
+The showcase opens on the controls standing together. Then the look: its colours, type, shape, glass and
+motion. Then a page a component: each example live, its code to copy, and what each prop takes.
 
-| Folder | Holds |
+## Use it
+
+A tag is pinned, and npm builds it as it installs. There is no registry.
+
+```json
+"@lumen/core": "git+https://github.com/tonewright/lumen.git#v0.12.0"
+```
+
+```tsx
+import { Button, glyph } from "@lumen/core";
+import "@lumen/core/styles.css";
+import { Play } from "lucide-react";
+
+const IconPlay = glyph(Play);
+
+<Button variant="accent" leading={<IconPlay />}>Play</Button>;
+```
+
+| Import | Holds |
 | :--- | :--- |
-| `styles` | `tokens.css`, every value of the look; `glass.css` and `bed.css`, what things are made of; then a sheet a component |
-| `src` | a file a component, and `index.ts`, all that is offered |
-| `tools` | the colours worked out from `tokens.css` and written for what runs no CSS |
-| `showcase` | the page of `npm run dev` |
-| `test`, `checks` | what the look and the components promise; what the repository is held to |
+| `@lumen/core` | the components, and `glyph`, which draws an icon of Lucide's in the look's stroke |
+| `@lumen/core/styles.css` | every style, in the cascade layer `lumen`, which your unlayered rules beat |
+| `@lumen/core/colours.json` | every colour in the W3C's Design Tokens format |
+| `@lumen/core/colours.h` | the same as `0xRRGGBBAA` macros, for C and C++ |
 
-- [CLAUDE.md](CLAUDE.md): the rules, for people and agents alike.
-- [CONTRIBUTING.md](CONTRIBUTING.md): the checks, how a change is tried in Timbre, how it is released.
-- [DECISIONS.md](DECISIONS.md): every doc, a line each.
+Someone who asked for less motion or less transparency gets it once your page puts `data-reduce-motion="on"` or
+`data-reduce-transparency="on"` on its root. Lumen does not ask the system.
+
+## Read on
+
+| For | Read |
+| :--- | :--- |
+| What each colour, ground and line says | [The look](docs/LOOK.md) |
+| Whether a change is Lumen's, Timbre's or the overlay's | [What is Lumen's](docs/BOUNDARIES.md) |
+| The checks, trying a change in Timbre, releasing | [Contributing](CONTRIBUTING.md) |
+| The rules, for people and agents alike | [Working in Lumen](CLAUDE.md) |
 
 ## Licence
 

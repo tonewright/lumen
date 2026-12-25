@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 
 const ROOT = join(import.meta.dirname, "..");
-const FOLDERS = ["src", "styles", "test", "checks", "tools", "showcase"];
+const FOLDERS = ["src", "styles", "test", "checks", "tools", "examples", "showcase"];
 const FILE = 500;
 
 const files = FOLDERS.flatMap((folder) => readdirSync(join(ROOT, folder)).map((name) => ({ folder, name, file: `${folder}/${name}`, text: readFileSync(join(ROOT, folder, name), "utf8") })));

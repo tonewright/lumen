@@ -9,8 +9,8 @@ theme, and whatever each had needed. Those applications pin versions of their ow
 
 At 0.12 it dropped what neither product uses: the brands and the light theme, and with them the seeds, ramps and
 derived layers that let a look be swapped; dialogs, menus, lists, toasts, tooltips, a command palette, forms, tables,
-cards, tiles, a hero, a dock, title bars and a wash of colour; justified rows; and the icons. Git has them. One comes
-back when a product wears it, written for that product.
+cards, tiles, a hero, a dock, title bars and a wash of colour; justified rows; and the icons. The repository
+before this one, `lumen-archive`, has them. One comes back when a product wears it, written for that product.
 
 ## Where a change belongs
 

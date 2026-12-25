@@ -19,6 +19,19 @@ npm test
 
 [The workflow](.github/workflows/check.yml) runs them on Windows and Linux.
 
+## Show it
+
+`npm run dev` opens the showcase. A page is a file of `examples/`, named for the file of `src/` it shows, or for
+the class where there is no component (`Field`):
+
+- An example is a function the file exports, under one line that says what it shows. The page prints that function as it
+  is written, after the constants of the file it reads, so it reads as a user would write it.
+- One whose name starts with `OnPicture` is drawn over a picture.
+- The props and what each says are read from the types and their comments in `src/`.
+
+A new component needs its example, and every control in one needs a name: [`checks`](checks) refuses either missing. The
+README's picture is the showcase's first page, taken again when a change shows on it.
+
 ## Try it in Timbre
 
 Needed for a change of what is offered or of how anything looks. In a job of the Overtone repository:

@@ -1,79 +1,357 @@
 /* SPDX-FileCopyrightText: 2026 stringwright
  * SPDX-License-Identifier: GPL-3.0-or-later */
 
-body {
+.frame {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lm-sp-5);
+  min-height: 0;
+  padding: var(--lm-sp-6) var(--lm-sp-3) var(--lm-sp-3);
+  background: var(--lm-bg-sunken);
+}
+
+.side > h1 {
+  padding-inline: var(--lm-sp-3);
+  font-size: var(--lm-text-md);
+  font-weight: var(--lm-weight-semibold);
+}
+
+.side__pages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--lm-sp-5);
+  overflow-y: auto;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+}
+
+.links > h2 {
+  padding: 0 var(--lm-sp-3) var(--lm-sp-1);
+  color: var(--lm-fg-faint);
+  font-size: var(--lm-text-xs);
+  font-weight: var(--lm-weight-medium);
+}
+
+.link {
+  --lm-bed-hover: var(--lm-state-hover);
+  padding: 5px var(--lm-sp-3);
+  color: var(--lm-fg-muted);
+  text-decoration: none;
+}
+
+.link[aria-current] {
+  --lm-bed: var(--lm-accent-soft);
+  --lm-bed-hover: var(--lm-accent-soft);
+  color: var(--lm-accent);
+}
+
+.side__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lm-sp-3);
+  padding: var(--lm-sp-3);
+}
+
+.less {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--lm-fg-muted);
+  font-size: var(--lm-text-sm);
+}
+
+.main {
   overflow-y: auto;
 }
 
 .page {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  max-width: 1040px;
+  gap: var(--lm-sp-12);
+  max-width: 880px;
   margin: 0 auto;
-  padding: 40px 24px 80px;
+  padding: var(--lm-sp-12) var(--lm-sp-6) 96px;
 }
 
-.plate {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.plate > h2 {
-  color: var(--lm-fg-faint);
-  font-size: var(--lm-text-sm);
+.page > h1 {
+  font-size: 28px;
   font-weight: var(--lm-weight-semibold);
 }
 
-.row {
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lm-sp-3);
+}
+
+.part > h2 {
+  font-size: var(--lm-text-md);
+  font-weight: var(--lm-weight-semibold);
+}
+
+.says {
+  max-width: 68ch;
+  margin-top: calc(-1 * var(--lm-sp-2));
+  color: var(--lm-fg-muted);
+}
+
+.page code,
+.code pre {
+  font-family: var(--lm-font-mono);
+  font-size: var(--lm-text-sm);
+  user-select: text;
+}
+
+.stage {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  gap: var(--lm-sp-4);
+  min-height: 140px;
+  padding: var(--lm-sp-6);
+  border: 1px solid var(--lm-line-subtle);
+  border-radius: var(--lm-radius-control);
 }
 
-.picture {
-  padding: 28px;
-  background: linear-gradient(120deg, var(--lm-series-1), var(--lm-series-2) 45%, var(--lm-series-5));
+.stage--picture,
+.desk {
+  background: url("./picture.svg") center / cover;
 }
 
-.swatches {
+/* The upper part of the picture: its sun is behind nothing there. */
+.stage--picture {
+  min-height: 220px;
+  background-position: 50% 12%;
+  background-size: 200%;
+}
+
+.code {
+  position: relative;
+}
+
+.code pre {
+  margin: 0;
+  padding: var(--lm-sp-4);
+  overflow-x: auto;
+  border-radius: var(--lm-radius-control);
+  background: var(--lm-surface);
+  color: var(--lm-fg-muted);
+  line-height: 1.6;
+}
+
+.code__copy {
+  position: absolute;
+  inset-block-start: var(--lm-sp-2);
+  inset-inline-end: var(--lm-sp-2);
+  opacity: 0;
+}
+
+.code:hover .code__copy,
+.code__copy:focus-visible {
+  opacity: 1;
+}
+
+.props {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.props :is(th, td) {
+  padding: var(--lm-sp-2) var(--lm-sp-4) var(--lm-sp-2) 0;
+  border-top: 1px solid var(--lm-line-subtle);
+  text-align: start;
+  vertical-align: baseline;
+  font-weight: var(--lm-weight-normal);
+}
+
+.props td {
+  color: var(--lm-fg-muted);
+}
+
+.props th {
+  width: 20%;
+}
+
+.props td:last-child {
+  width: 42%;
+}
+
+.values {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--lm-sp-4) var(--lm-sp-6);
 }
 
-.swatch {
+.value {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--lm-fg-muted);
-  font-size: var(--lm-text-xs);
+  gap: var(--lm-sp-3);
+  min-width: 0;
 }
 
-.swatch > i {
+.value__sample {
   flex: none;
-  width: 28px;
-  height: 28px;
+  display: grid;
+  align-items: center;
+  min-width: 48px;
+}
+
+.token {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.token__value {
+  overflow: hidden;
+  color: var(--lm-fg-faint);
+  font-size: var(--lm-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Half its colour on the page and half on a picture's grey, as many here are see-through. */
+.swatch {
+  height: 36px;
+  border-radius: var(--lm-radius-xs);
+  background:
+    linear-gradient(var(--swatch), var(--swatch)),
+    linear-gradient(90deg, var(--lm-bg) 50%, var(--lm-fg-faint) 50%);
   box-shadow: inset 0 0 0 1px var(--lm-line);
 }
 
-.side {
-  width: 300px;
+.shape {
+  width: 48px;
+  height: 36px;
+  background: var(--lm-surface-overlay);
 }
 
-.scrolled {
-  width: 300px;
-  height: 140px;
+.space {
+  height: 12px;
+  background: var(--lm-accent);
 }
 
-.scrolled > p {
-  padding: 8px;
+.mover {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--lm-radius-full);
+  background: var(--lm-accent);
+  transition-property: translate;
 }
 
-.row input {
+.mover[data-moved] {
+  translate: 36px;
+}
+
+.start {
+  align-self: flex-start;
+}
+
+.bed {
+  --lm-bed: var(--lm-state-hover);
+  --lm-bed-hover: var(--lm-state-active);
+  width: 160px;
+  height: 56px;
+}
+
+.sheet {
+  padding: var(--lm-sp-5) var(--lm-sp-12);
+  border-radius: var(--lm-radius-cut);
+}
+
+.over {
+  display: flex;
+  flex-direction: column;
+  color: var(--lm-fg);
+}
+
+.over__dim {
+  color: var(--lm-fg-muted);
+}
+
+.desk {
+  position: relative;
+  height: 100%;
+  min-height: 560px;
+}
+
+.desk > * {
+  position: absolute;
+}
+
+.desk__top {
+  inset: var(--lm-sp-5) var(--lm-sp-5) auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.desk__top > :first-child {
+  grid-column: 2;
+}
+
+.desk__top > :last-child {
+  justify-self: end;
+}
+
+.desk__rail {
+  inset-block-start: 50%;
+  inset-inline-start: var(--lm-sp-5);
+  translate: 0 -50%;
+}
+
+.desk__layers {
+  inset-block-start: 84px;
+  inset-inline-end: var(--lm-sp-5);
+}
+
+.desk__bar {
+  inset-block-end: var(--lm-sp-5);
+  inset-inline-start: 50%;
+  translate: -50%;
+}
+
+/* What the examples name: a user brings these. */
+
+.lm-field > input {
+  min-width: 0;
   border: none;
   background: none;
   outline: none;
+}
+
+.wide {
+  width: min(100%, 520px);
+}
+
+.narrow {
+  width: 260px;
+}
+
+.named {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-sp-2);
+}
+
+.scrolled {
+  width: 260px;
+  height: 160px;
+}
+
+.scrolled p {
+  padding: var(--lm-sp-2);
 }

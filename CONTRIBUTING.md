@@ -34,7 +34,8 @@ README's picture is the showcase's first page, taken again when a change shows o
 
 ## Try it in Timbre
 
-Needed for a change of what is offered or of how anything looks. In a job of the Overtone repository:
+Needed for a change of what is offered or of how anything looks. Timbre is in the Overtone repository; without access
+to it, say in the pull request what a user must change, and a maintainer tries it. In a job there:
 
 1. `npm pack` here, which builds first. A linked folder will not do: it brings a second copy of React's types.
 2. In its `apps/timbre`, `npm install --no-save <the .tgz>` takes that in the tag's place and leaves `package.json` as

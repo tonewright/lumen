@@ -1,15 +1,18 @@
 # Lumen
 
-**Status:** built, 2026-12-25. Private: the look Timbre and Overtone share, and the controls Timbre draws in it.
+**Status:** built, 2026-12-25. The look Timbre and Overtone share, and the React controls Timbre draws in it.
 
 ![A paint page in Lumen: a rail of tools, a bar and a panel of layers, all glass, over a picture of mountains at dusk](docs/images/lumen.webp)
 
 **The artwork is the colour on screen.** What floats is glass, what is pressed leans, everything at rest is grey, and one
 pale gold is left to say what has focus, what is chosen and what to do next.
 
-Lumen is that look, once, for two products: [Timbre](https://github.com/tonewright/overtone), a mod manager in a web
-view, which wears its styles and React components, and Overtone's overlay, drawn inside a game, which wears its colours.
-It has one dark theme, and nothing in it is there for anyone else.
+Lumen is that look, once, for two products: [Timbre](https://tonewright.github.io/), a mod manager in a web view, which
+wears its styles and React components, and the overlay Overtone, its mod loader, draws inside a game, which wears its
+colours.
+
+You are welcome to use it. It is built for those two alone, though: it has one dark theme, a control neither needs is
+not added, and any version before 1.0 may change what it offers.
 
 ## See it
 
@@ -59,6 +62,7 @@ Someone who asked for less motion or less transparency gets it once your page pu
 | Whether a change is Lumen's, Timbre's or the overlay's | [What is Lumen's](docs/BOUNDARIES.md) |
 | The checks, trying a change in Timbre, releasing | [Contributing](CONTRIBUTING.md) |
 | The rules, for people and agents alike | [Working in Lumen](CLAUDE.md) |
+| Reporting a security problem | [Security](SECURITY.md) |
 
 ## Licence
 

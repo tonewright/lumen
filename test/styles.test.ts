@@ -57,6 +57,11 @@ it("grounds a control by its bed, never by a background or a ring of its own", (
   expect(painted.map((r) => `${r.name}: ${r.selector}`)).toEqual([]);
 });
 
+it("leaves a glyph alone the whole of its square, small too", () => {
+  const last = (selector: string) => rules.filter((r) => r.name === "button.css" && r.selector === selector).at(-1)!.body;
+  for (const selector of [".lm-btn--icon", ".lm-btn--sm.lm-btn--icon"]) expect(last(selector)).toMatch(/padding:\s*0;/);
+});
+
 it("stands every row of a list upright", () => {
   const upright = rules.find((r) => r.name === "bed.css" && r.body.trim() === "transform: none;")!;
   expect(subjects(upright.selector)).toEqual([".lm-choice::before", ".lm-setting::before", ".lm-stack__row::before", ".lm-bed--row::before"]);

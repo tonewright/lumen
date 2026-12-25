@@ -45,6 +45,7 @@
 
 .lm-btn--sm.lm-btn--icon {
   width: var(--lm-control-h-sm);
+  padding: 0;
 }
 
 .lm-btn--accent {

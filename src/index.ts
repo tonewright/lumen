@@ -22,3 +22,5 @@ export { Slider } from "./Slider.js";
 export { StackPanel, type StackItem } from "./StackPanel.js";
 export { Switch } from "./Switch.js";
 export { TrafficLights, type TrafficLabels, type TrafficLightsProps } from "./TrafficLights.js";
+export { Select } from "./Select.js";
+export { Skeleton } from "./Skeleton.js";

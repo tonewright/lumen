@@ -4,7 +4,7 @@
 
 ## Who it is for
 
-Timbre and Overtone's overlay. Up to version 0.11 it was a design system for any application: four brands, a light
+Timbre, Overtone's overlay and Folio. Folio uses the same desktop controls as Timbre. Up to version 0.11 it was a design system for any application: four brands, a light
 theme, and whatever each had needed. Those applications pin versions of their own and take nothing from here now.
 
 At 0.12 it dropped what neither product uses: the brands and the light theme, and with them the seeds, ramps and
@@ -19,6 +19,8 @@ product wears it, written for that product.
 | A colour, or what one says | Lumen |
 | How a button, a field, a slider or a tool looks and behaves | Lumen |
 | The slant, the corner, glass, the ring on focus | Lumen |
+| A single choice from a dropdown (`Select`) and a loading placeholder (`Skeleton`) | Lumen |
+| Which options to show and the layout of a loading page | The application |
 | A control that knows what a mod, a character or a switch is | Timbre |
 | What a panel's head, foot and fold are | Lumen |
 | Where a panel stands, and moving and sizing it | Timbre |

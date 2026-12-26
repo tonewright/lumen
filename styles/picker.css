@@ -1,0 +1,62 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lm-picker {
+  min-inline-size: 0;
+}
+
+.lm-picker .lm-select {
+  inline-size: 100%;
+}
+
+.lm-picker .lm-select[aria-expanded="true"] > svg {
+  transform: scaleY(-1);
+}
+
+.lm-picker__value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lm-picker__menu {
+  max-inline-size: min(28rem, 95vw);
+  padding: var(--lm-sp-1);
+  border-radius: var(--lm-radius-control);
+  overflow: auto;
+  z-index: 150;
+}
+
+.lm-picker__list {
+  max-block-size: min(22rem, 60vh);
+  overflow: auto;
+  outline: none;
+}
+
+.lm-picker__item {
+  display: flex;
+  align-items: center;
+  padding: var(--lm-sp-2) var(--lm-sp-3);
+  gap: var(--lm-sp-3);
+  color: var(--lm-fg-muted);
+  overflow-wrap: anywhere;
+}
+
+.lm-picker__item span {
+  flex: 1;
+}
+
+.lm-picker__item[data-selected] {
+  --lm-bed: var(--lm-accent-soft);
+  color: var(--lm-accent);
+}
+
+.lm-picker__item[data-hovered],
+.lm-picker__item[data-focused] {
+  --lm-bed: var(--lm-state-active);
+  color: var(--lm-fg);
+}
+
+.lm-picker__item:focus-visible {
+  outline-offset: -2px;
+}

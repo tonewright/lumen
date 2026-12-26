@@ -15,6 +15,8 @@
 @import "./chip.css" layer(lumen);
 @import "./linetabs.css" layer(lumen);
 @import "./field.css" layer(lumen);
+@import "./picker.css" layer(lumen);
+@import "./skeleton.css" layer(lumen);
 @import "./switch.css" layer(lumen);
 @import "./choice.css" layer(lumen);
 @import "./slider.css" layer(lumen);

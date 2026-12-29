@@ -24,7 +24,6 @@
   padding: var(--lm-sp-1);
   border-radius: var(--lm-radius-control);
   overflow: auto;
-  z-index: 150;
 }
 
 .lm-picker__list {

@@ -3,6 +3,7 @@
 
 import { Button, ListBox, ListBoxItem, Popover, Select as AriaSelect, SelectValue } from "react-aria-components";
 import { Check, ChevronDown } from "lucide-react";
+import { classes } from "./classes.js";
 import { glyph } from "./glyph.js";
 
 const Tick = glyph(Check);
@@ -23,7 +24,7 @@ interface SelectProps<T extends string> {
 export function Select<T extends string>({ ariaLabel, options, value, onChange, disabled, className }: SelectProps<T>) {
   return (
     <AriaSelect
-      className={className ? `lm-picker ${className}` : "lm-picker"}
+      className={classes("lm-picker", className)}
       aria-label={ariaLabel}
       isDisabled={disabled}
       selectedKey={value}

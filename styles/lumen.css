@@ -27,6 +27,7 @@
 @import "./scroller.css" layer(lumen);
 @import "./traffic.css" layer(lumen);
 @import "./popover.css" layer(lumen);
+@import "./trail.css" layer(lumen);
 
 @import "./rail.css" layer(lumen);
 @import "./bar.css" layer(lumen);

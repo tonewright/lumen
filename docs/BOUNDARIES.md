@@ -19,7 +19,7 @@ product wears it, written for that product.
 | A colour, or what one says | Lumen |
 | How a button, a field, a slider or a tool looks and behaves | Lumen |
 | The slant, the corner, glass, the ring on focus | Lumen |
-| A single choice from a dropdown (`Select`) and a loading placeholder (`Skeleton`) | Lumen |
+| A single choice from a dropdown (`Select`), a loading placeholder (`Skeleton`) and the way to a folder (`Trail`) | Lumen |
 | Which options to show and the layout of a loading page | The application |
 | A control that knows what a mod, a character or a switch is | Timbre |
 | What a panel's head, foot and fold are | Lumen |

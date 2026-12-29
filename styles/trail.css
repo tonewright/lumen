@@ -1,0 +1,121 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* As wide as all its parts would be, which the ruler says, up to the room it is given. */
+.lm-trail {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  min-width: 0;
+  font-size: var(--lm-text-sm);
+  white-space: nowrap;
+}
+
+.lm-trail__room {
+  min-width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.lm-trail__ruler {
+  display: flex;
+  width: max-content;
+}
+
+/* The button for the others, which is not one of the parts. */
+.lm-trail__ruler > :first-child {
+  position: absolute;
+}
+
+.lm-trail__parts,
+.lm-trail__hidden {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lm-trail__parts {
+  display: flex;
+  min-width: 0;
+}
+
+.lm-trail__part {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+}
+
+.lm-trail__parts > :not(:first-child)::before,
+.lm-trail__ruler > :not(:nth-child(2))::before {
+  content: "/" / "";
+  color: var(--lm-fg-faint);
+}
+
+.lm-trail__to {
+  --lm-bed-hover: var(--lm-state-hover);
+  display: flex;
+  min-width: 0;
+  padding: var(--lm-sp-1) 7px;
+  color: var(--lm-fg-muted);
+}
+
+.lm-trail__to[aria-expanded="true"] {
+  --lm-bed: var(--lm-state-hover);
+}
+
+.lm-trail__to:hover,
+.lm-trail__to[aria-expanded="true"],
+.lm-trail__to[aria-current] {
+  color: var(--lm-fg);
+}
+
+.lm-trail__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lm-trail__part[data-cut] > .lm-trail__to {
+  flex: 1;
+}
+
+/* It lies whole over what follows it. Only its own place takes the pointer, so the next part stays in reach. */
+.lm-trail__part[data-cut] > .lm-trail__to:is(:hover, :focus-visible) {
+  z-index: 1;
+}
+
+.lm-trail__part[data-cut] > .lm-trail__to:is(:hover, :focus-visible) > .lm-trail__name {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  padding: inherit;
+  border-radius: var(--lm-radius-cut);
+  background: var(--lm-surface-overlay);
+  box-shadow: var(--lm-shadow-md);
+  pointer-events: none;
+}
+
+/* The button keeps the line's height while the name is out of it. */
+.lm-trail__part[data-cut] > .lm-trail__to::after {
+  content: "\200b";
+}
+
+.lm-trail__hidden {
+  display: grid;
+  max-width: 420px;
+}
+
+.lm-trail__row {
+  --lm-bed-hover: var(--lm-state-hover);
+  width: 100%;
+  padding: 7px var(--lm-sp-2);
+  overflow-wrap: anywhere;
+  color: var(--lm-fg-muted);
+  font-size: var(--lm-text-sm);
+  text-align: start;
+}
+
+.lm-trail__row:is(:hover, :focus-visible) {
+  color: var(--lm-fg);
+}

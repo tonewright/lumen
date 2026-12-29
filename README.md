@@ -1,17 +1,17 @@
 # Lumen
 
-**Status:** built, 2026-12-25. The look Timbre, Folio and Overtone share, and the React controls the first two draw in it.
+**Status:** built, 2026-12-29. The design system of the Overtone family of apps: one look, and the React controls drawn in it.
 
 ![A paint page in Lumen: a rail of tools, a bar and a panel of layers, all glass, over a picture of mountains at dusk](docs/images/lumen.webp)
 
 **The artwork is the colour on screen.** What floats is glass, what is pressed leans, everything at rest is grey, and one
 pale gold is left to say what has focus, what is chosen and what to do next.
 
-Lumen is that look, once, for three products. [Timbre](https://tonewright.github.io/), a mod manager, and Folio, a browser
-of game files, are web views that wear its styles and React components. The overlay that Overtone, Timbre's mod loader,
-draws inside a game wears its colours.
+Lumen is that look, once, for every app of the Overtone family. [Timbre](https://tonewright.github.io/), a mod manager,
+and Folio, a browser of game files, are web views that wear its styles and React components. The overlay that Overtone,
+Timbre's mod loader, draws inside a game wears its colours.
 
-You are welcome to use it. It is built for those three alone, though: it has one dark theme, a control none of them needs
+You are welcome to use it. It is built for that family, though: it has one dark theme, a control that none of its apps needs
 is not added, and any version before 1.0 may change what it offers.
 
 ## See it

@@ -1,7 +1,7 @@
 {
   "name": "@lumen/core",
   "version": "0.13.0",
-  "description": "The look and the controls Timbre, Folio and Overtone share",
+  "description": "The design system of the Overtone family of apps",
   "private": true,
   "license": "GPL-3.0-or-later",
   "repository": {

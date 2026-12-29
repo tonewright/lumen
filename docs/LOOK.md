@@ -63,7 +63,7 @@ and focus an outline.
    token, a mix towards `transparent`, or a lighter step by `oklch(from …)`: the export reads no other form.
 2. A colour that is read on another gets a row in `test/colours.test.ts`, which holds text to 4.5 to 1 on its ground
    and a mark to 3 to 1.
-3. Release it, and Overtone takes it for both products in one change ([CONTRIBUTING](../CONTRIBUTING.md#release)).
+3. Release it, and Overtone takes it for Timbre and the overlay in one change ([CONTRIBUTING](../CONTRIBUTING.md#release)).
 
 ## Limits
 

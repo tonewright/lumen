@@ -1,9 +1,10 @@
 # Working in Lumen
 
-**Status:** built, 2026-12-25. The rules of this repository, for people and agents alike.
+**Status:** built, 2026-12-29. The rules of this repository, for people and agents alike.
 
-Lumen is the look Timbre and Overtone share, and the controls Timbre draws in it. Those two are all its users: it is not
-a design system for whoever comes, and a choice neither of them needs is not made here.
+Lumen is the design system of every app in the Overtone family: one look, and the controls drawn in it. Timbre, Folio and
+Overtone's overlay wear it today, and the next app of the family starts from it. A choice that none of them needs is not
+made here.
 
 ## Start with the subject
 
@@ -14,11 +15,11 @@ a design system for whoever comes, and a choice neither of them needs is not mad
 
 ## What Lumen is held to
 
-- **It is worn, or it goes.** A component, a prop, a class and a token are here because Timbre or the overlay uses them
-  today. One that loses its last user goes in the change that notices.
-- **One look.** No second theme, brand or setting of one, until a product ships it.
-- **A colour is said once**, in `styles/tokens.css`, by what it is for. Both products read it from there, which is
-  what keeps the manager and the game one look.
+- **It is worn, or it goes.** A component, a prop, a class and a token are here because an app of the family uses
+  them today. One that loses its last user goes in the change that notices.
+- **One look.** No second theme, brand or setting of one, until an app ships it.
+- **A colour is said once**, in `styles/tokens.css`, by what it is for. Every app reads it from there, which is
+  what keeps them one look.
 - **The keyboard and a screen reader get what the mouse gets.** Behaviour is React Aria's where it has the control: a
   roving focus or a focus trap written here is one to maintain here.
 - **A person who asked for less gets less.** Every movement and every blur answers the root's two attributes.
@@ -55,7 +56,7 @@ names and imports, and the docs' status, length, links and index.
 
 - One feature or one defect at a time, whole with its tests and docs. The checks it passes and its commit are
   [CONTRIBUTING](CONTRIBUTING.md)'s.
-- Nothing here builds against Timbre, so a change of what is offered is tried in Timbre before it is released
+- Nothing here builds against an app, so a change of what is offered is tried in Timbre before it is released
   ([how](CONTRIBUTING.md#try-it-in-timbre)).
 - What is offered has an example, which the showcase draws and prints ([how](CONTRIBUTING.md#show-it)).
 - A change of how something looks is looked at, in the showcase and in Timbre's gallery, and its commit says what moved.

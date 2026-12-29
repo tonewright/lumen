@@ -6,12 +6,7 @@
   block-size: 0.85em;
   background: var(--lm-state-active);
   border-radius: var(--lm-radius-xs);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-reduce-motion="on"]) .lm-skeleton {
-    animation: lm-pulse 1s ease-in-out infinite alternate;
-  }
+  animation: lm-pulse 1s ease-in-out infinite alternate;
 }
 
 @keyframes lm-pulse {

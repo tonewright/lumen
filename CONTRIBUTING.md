@@ -44,6 +44,12 @@ to it, say in the pull request what a user must change, and a maintainer tries i
 3. `npx tsc --noEmit` says what the change breaks, and `/gallery.html` of `npm run dev` shows the rest. Vite keeps the
    old styles until `node_modules/.vite` is gone.
 
+## Pull requests
+
+Describe what changes in Timbre, the overlay or both. For visual changes, compare the showcase with
+the gallery. Try changed controls with the keyboard alone, reduced motion and reduced transparency.
+Mention any version or integration steps for Timbre.
+
 ## Commits
 
 One commit holds one whole change with its tests and docs. Its subject is a Conventional Commit of at most 72

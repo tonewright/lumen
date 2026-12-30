@@ -48,8 +48,10 @@ export function OnPicturePage() {
 /** A docked list keeps the page surface. Fold a group or pick an item. */
 export function Docked() {
   const [picked, pick] = useState("Coat");
+  const [width, setWidth] = useState(280);
   return (
-    <Panel dock="end" head={{ title: "Parts" }} foot={picked}>
+    <Panel dock="end" head={{ title: "Parts" }} foot={picked}
+      resize={{ label: "Resize parts", width, min: 220, max: 360, onChange: setWidth, onReset: () => setWidth(280) }}>
       <PanelGroup title="Clothes" count={2}>
         {["Coat", "Scarf"].map((name) => (
           <PanelItem key={name} label={name} meta="2 maps" selected={picked === name} onSelect={() => pick(name)} />

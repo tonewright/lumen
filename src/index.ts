@@ -11,6 +11,7 @@ export { Empty } from "./Empty.js";
 export { glyph, type Drawing, type GlyphProps } from "./glyph.js";
 export { LineTabs, type LineTab } from "./LineTabs.js";
 export { Dot, Kbd } from "./Marks.js";
+export type { PanelResize } from "./PanelResize.js";
 export { Panel, PanelGroup, PanelItem, type PageHead, type PanelFold, type TabsHead, type TitleHead } from "./Panel.js";
 export { Popover } from "./Popover.js";
 export { RailGap, RailTool, ToolRail, WellFill } from "./Rail.js";

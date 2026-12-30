@@ -130,6 +130,34 @@
   color: var(--lm-fg-muted);
 }
 
+.lm-panel-divider {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--lm-sp-2);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  display: grid;
+  place-items: center;
+}
+
+.lm-panel--start > .lm-panel-divider {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.lm-panel-divider::before {
+  content: "";
+  height: var(--lm-control-h);
+  border-inline-start: 2px solid var(--lm-line);
+  border-radius: var(--lm-radius-full);
+  transition: border-color var(--lm-dur-fast) var(--lm-ease);
+}
+
+.lm-panel-divider:is(:hover, :focus-visible, :active)::before { border-color: var(--lm-accent); }
+
 .lm-panelgroup {
   border-block-start: 1px solid var(--lm-line-subtle);
   padding-block: var(--lm-sp-1) var(--lm-sp-2);

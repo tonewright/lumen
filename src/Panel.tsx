@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 stringwright
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { Divider, type PanelResize } from "./PanelResize.js";
 import { ChevronDown } from "lucide-react";
 import { Button } from "./Button.js";
 import { BarButton } from "./Bar.js";
@@ -45,6 +46,8 @@ export interface PanelFold {
 export interface PanelProps<T extends string> extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   /** Join the surrounding surface with a divider facing the content. */
   dock?: "start" | "end";
+  /** For a docked panel. The host chooses the bounds and remembers the width. */
+  resize?: PanelResize;
   head: TitleHead | PageHead | TabsHead<T>;
   /** Its name for a screen reader, where the head's own words are not text. */
   label?: string;
@@ -60,7 +63,9 @@ export interface PanelProps<T extends string> extends Omit<HTMLAttributes<HTMLEl
 }
 
 /** A floating or docked panel: a head that stays, a body that scrolls, a foot. */
-export function Panel<T extends string = never>({ head, dock, label = nameOf(head), top, foot, corner, fold, handle, ref, className, children, ...rest }: PanelProps<T>) {
+export function Panel<T extends string = never>({ head, dock, resize, style, label = nameOf(head), top, foot, corner, fold, handle, ref, className, children, ...rest }: PanelProps<T>) {
+  const [preview, show] = useState<number>();
+  const size = dock && resize ? Math.min(resize.max, Math.max(resize.min, preview ?? resize.width)) : undefined;
   const surface = dock === "start" ? "lm-panel--start" : dock === "end" ? "lm-panel--end" : "lm-glass";
   const right = (fold?.to ?? "right") === "right";
   const Arrow = right === !fold?.folded ? IconChevronRight : IconChevronLeft;
@@ -74,7 +79,7 @@ export function Panel<T extends string = never>({ head, dock, label = nameOf(hea
   if (fold?.folded) {
     const { name, count } = headline(head);
     return (
-      <div {...rest} {...held} ref={ref as Ref<HTMLDivElement>} role="toolbar" aria-label={label} className={classes("lm-toolbar", surface, "lm-panel--folded", className)}>
+      <div {...rest} style={style} {...held} ref={ref as Ref<HTMLDivElement>} role="toolbar" aria-label={label} className={classes("lm-toolbar", surface, "lm-panel--folded", className)}>
         <span className="lm-panel__name">
           {name}
           <Count>{count}</Count>
@@ -91,7 +96,11 @@ export function Panel<T extends string = never>({ head, dock, label = nameOf(hea
     </span>
   ) : null;
   return (
-    <section {...rest} ref={ref} className={classes("lm-panel", surface, className)} aria-label={label}>
+    <section {...rest} ref={ref} className={classes("lm-panel", surface, className)} aria-label={label}
+      style={size === undefined ? style : { ...style, inlineSize: size }}>
+      {dock && resize && size !== undefined && resize.min < resize.max && (
+        <Divider {...resize} dock={dock} width={size} preview={show} />
+      )}
       {"tabs" in head ? (
         <header {...held} className="lm-panel__head lm-panel__head--tabs">
           <LineTabs

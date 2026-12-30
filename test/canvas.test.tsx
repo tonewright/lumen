@@ -6,7 +6,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { ColourPicker, Panel, ScrubValue, Scroller, StackPanel, type StackItem } from "../src/index.js";
+import { ColourPicker, Panel, PanelGroup, PanelItem, ScrubValue, Scroller, StackPanel, type StackItem } from "../src/index.js";
 
 describe("ScrubValue", () => {
   const shown = () => {
@@ -99,6 +99,26 @@ describe("StackPanel", () => {
 });
 
 describe("Panel", () => {
+  it("keeps actions separate from selection and group content mounted while folded", async () => {
+    const pick = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Panel dock="end" head={{ title: "Layers" }}>
+        <PanelGroup title="Clothes" count={1}>
+          <PanelItem label="Coat" meta="2 maps" selected onSelect={pick} actions={<button>Hide</button>} />
+        </PanelGroup>
+      </Panel>,
+    );
+    const row = screen.getByRole("button", { name: "Coat", pressed: true });
+    await user.click(screen.getByText("Hide"));
+    expect(pick).not.toHaveBeenCalled();
+    await user.click(row);
+    expect(pick).toHaveBeenCalledOnce();
+    await user.click(screen.getByText("Clothes"));
+    expect(row.closest("details")).not.toHaveAttribute("open");
+    expect(row).toBeInTheDocument();
+  });
+
   const tabs = [
     { id: "parts" as const, label: "Parts", count: 12 },
     { id: "issues" as const, label: "Issues", count: 0, marked: true },

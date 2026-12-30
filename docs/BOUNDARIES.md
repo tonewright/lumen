@@ -24,7 +24,7 @@ a wash of colour; justified rows; and the icons. One comes back when an app of t
 | Which options to show and the layout of a loading page | The app |
 | A control that knows what a mod, a character or a switch is | Timbre |
 | A control that knows what an archive, a folder or a plugin is | Folio |
-| What a panel's head, foot and fold are | Lumen |
+| Panel heads, feet, folds, dock dividers, collapsible groups and selectable rows | Lumen |
 | Where a panel stands, and moving and sizing it | The app |
 | Dialogs, menus, lists, tiles, the page's frame | The app, on Lumen's bed and tokens, as in Timbre's `src/design` |
 | Which icons there are, and their names | The app, drawn by Lumen's `glyph` |

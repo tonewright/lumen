@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { ChevronDown } from "lucide-react";
+import { Button } from "./Button.js";
 import { BarButton } from "./Bar.js";
 import { classes } from "./classes.js";
-import { IconChevronLeft, IconChevronRight } from "./glyph.js";
+import { glyph, IconChevronLeft, IconChevronRight } from "./glyph.js";
 import { LineTabs, type LineTab } from "./LineTabs.js";
 
 /** A panel's head as its title. */
@@ -24,6 +26,7 @@ export interface PageHead {
 
 /** A panel's head as the tabs of its lists. */
 export interface TabsHead<T extends string> {
+  actions?: ReactNode;
   tabs: readonly (LineTab<T> & { count?: ReactNode })[];
   active: T;
   onSelect: (id: T) => void;
@@ -40,6 +43,8 @@ export interface PanelFold {
 }
 
 export interface PanelProps<T extends string> extends Omit<HTMLAttributes<HTMLElement>, "title"> {
+  /** Join the surrounding surface with a divider facing the content. */
+  dock?: "start" | "end";
   head: TitleHead | PageHead | TabsHead<T>;
   /** Its name for a screen reader, where the head's own words are not text. */
   label?: string;
@@ -54,8 +59,9 @@ export interface PanelProps<T extends string> extends Omit<HTMLAttributes<HTMLEl
   ref?: Ref<HTMLElement>;
 }
 
-/** A sheet of glass beside a canvas: a head that stays, a body that scrolls, a foot. */
-export function Panel<T extends string = never>({ head, label = nameOf(head), top, foot, corner, fold, handle, ref, className, children, ...rest }: PanelProps<T>) {
+/** A floating or docked panel: a head that stays, a body that scrolls, a foot. */
+export function Panel<T extends string = never>({ head, dock, label = nameOf(head), top, foot, corner, fold, handle, ref, className, children, ...rest }: PanelProps<T>) {
+  const surface = dock === "start" ? "lm-panel--start" : dock === "end" ? "lm-panel--end" : "lm-glass";
   const right = (fold?.to ?? "right") === "right";
   const Arrow = right === !fold?.folded ? IconChevronRight : IconChevronLeft;
   const turn = fold && (
@@ -68,7 +74,7 @@ export function Panel<T extends string = never>({ head, label = nameOf(head), to
   if (fold?.folded) {
     const { name, count } = headline(head);
     return (
-      <div {...rest} {...held} ref={ref as Ref<HTMLDivElement>} role="toolbar" aria-label={label} className={classes("lm-toolbar", "lm-glass", "lm-panel--folded", className)}>
+      <div {...rest} {...held} ref={ref as Ref<HTMLDivElement>} role="toolbar" aria-label={label} className={classes("lm-toolbar", surface, "lm-panel--folded", className)}>
         <span className="lm-panel__name">
           {name}
           <Count>{count}</Count>
@@ -85,7 +91,7 @@ export function Panel<T extends string = never>({ head, label = nameOf(head), to
     </span>
   ) : null;
   return (
-    <section {...rest} ref={ref} className={classes("lm-panel", "lm-glass", className)} aria-label={label}>
+    <section {...rest} ref={ref} className={classes("lm-panel", surface, className)} aria-label={label}>
       {"tabs" in head ? (
         <header {...held} className="lm-panel__head lm-panel__head--tabs">
           <LineTabs
@@ -136,4 +142,43 @@ function nameOf<T extends string>(head: TitleHead | PageHead | TabsHead<T>): str
 
 function said(node: ReactNode): boolean {
   return node != null && node !== false && node !== "";
+}
+
+const Down = glyph(ChevronDown);
+
+/** A panel section, open initially. Folding leaves its controls mounted. */
+export function PanelGroup({ title, count, children }: { title: string; count: ReactNode; children: ReactNode }) {
+  return (
+    <details className="lm-panelgroup" open>
+      <summary className="lm-panelgroup__title lm-bed lm-bed--row">
+        <Down className="lm-panelgroup__open" size={14} />
+        <IconChevronRight className="lm-panelgroup__closed" size={14} />
+        {title}
+        <span className="lm-panelgroup__count lm-tnum">{count}</span>
+      </summary>
+      {children}
+    </details>
+  );
+}
+
+interface PanelItemProps {
+  label: string;
+  selected: boolean;
+  onSelect: () => void;
+  meta: ReactNode;
+  leading?: ReactNode;
+  actions?: ReactNode;
+}
+
+/** A selectable row with a secondary value and independent actions. */
+export function PanelItem({ label, selected, onSelect, meta, leading, actions }: PanelItemProps) {
+  return (
+    <div className="lm-panelitem lm-bed lm-bed--row" data-selected={selected || undefined}>
+      <Button size="sm" className="lm-panelitem__pick lm-bed--row" leading={leading} aria-pressed={selected} onClick={onSelect}>
+        {label}
+      </Button>
+      <span className="lm-panelitem__meta lm-tnum">{meta}</span>
+      {actions}
+    </div>
+  );
 }

@@ -20,6 +20,10 @@ Every value is in [`styles/tokens.css`](../styles/tokens.css), grouped by what i
 The gold is the game's own menus', as the overlay stands among them. Greys lean to blue: a neutral grey turns brown
 beside warm artwork.
 
+A docked panel shares the page surface. Set `dock` to `start` or `end` for the divider facing the canvas.
+Set `--lm-panel-foot-h` on the layout to align its foot with the canvas controls. Use `PanelGroup` for
+a collapsible section and `PanelItem` for a selection with separate actions.
+
 ## The bed
 
 A control's ground is a layer of its own behind the label, so the ground leans and the words stay upright. The slant is

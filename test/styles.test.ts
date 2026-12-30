@@ -13,7 +13,7 @@ const all = sheets.map((s) => s.css).join("\n");
 const code = readdirSync(join(ROOT, "src")).map((file) => readFileSync(join(ROOT, "src", file), "utf8")).join("\n");
 
 const HOSTS_CLASSES = ["lm-bed", "lm-bed--row", "lm-field", "lm-lit", "lm-on-media", "lm-select", "lm-unseen", "lm-well"];
-const HOSTS_KNOBS = ["--lm-panel-w", "--lm-scroll-inset", "--lm-slider-label"];
+const HOSTS_KNOBS = ["--lm-panel-foot-h", "--lm-panel-w", "--lm-scroll-inset", "--lm-slider-label"];
 const COMPONENTS_KNOBS = ["--lm-plate-w", "--lm-plate-x", "--lm-scroll-h", "--lm-scroll-t", "--lm-swatch", "--lm-track", "--lm-well"];
 
 it("imports every sheet once, into the one layer", () => {

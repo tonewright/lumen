@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { useState } from "react";
-import { BarButton, Panel } from "@lumen/core";
+import { BarButton, Panel, PanelGroup, PanelItem } from "@lumen/core";
 import { IconPlus } from "./icons.js";
 
 const LABELS = { fold: "Fold", unfold: "Unfold" };
@@ -41,6 +41,22 @@ export function OnPicturePage() {
   return (
     <Panel head={{ title: "Coat", under: "Its textures", back: { label: "Back", onClick: () => {} } }}>
       <p>Diffuse, normal map and mask.</p>
+    </Panel>
+  );
+}
+
+/** A docked list keeps the page surface. Fold a group or pick an item. */
+export function Docked() {
+  const [picked, pick] = useState("Coat");
+  const [width, setWidth] = useState(280);
+  return (
+    <Panel dock="end" head={{ title: "Parts" }} foot={picked}
+      resize={{ label: "Resize parts", width, min: 220, max: 360, onChange: setWidth, onReset: () => setWidth(280) }}>
+      <PanelGroup title="Clothes" count={2}>
+        {["Coat", "Scarf"].map((name) => (
+          <PanelItem key={name} label={name} meta="2 maps" selected={picked === name} onSelect={() => pick(name)} />
+        ))}
+      </PanelGroup>
     </Panel>
   );
 }

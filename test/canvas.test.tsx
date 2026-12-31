@@ -6,7 +6,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { ColourPicker, Panel, ScrubValue, Scroller, StackPanel, type StackItem } from "../src/index.js";
+import { ColourPicker, Panel, PanelGroup, PanelItem, ScrubValue, Scroller, StackPanel, type StackItem } from "../src/index.js";
 
 describe("ScrubValue", () => {
   const shown = () => {
@@ -99,6 +99,67 @@ describe("StackPanel", () => {
 });
 
 describe("Panel", () => {
+  function dock() {
+    const onChange = vi.fn();
+    const onReset = vi.fn();
+    render(<Panel dock="end" head={{ title: "Parts" }}
+      resize={{ width: 320, min: 280, max: 400, label: "Resize parts", onChange, onReset }} />);
+    const grip = screen.getByRole("separator", { name: "Resize parts" });
+    grip.setPointerCapture = () => {};
+    return { grip, onChange, onReset };
+  }
+
+  it("previews the moving edge and commits the bounded width only on release", () => {
+    const { grip, onChange } = dock();
+    fireEvent.pointerDown(grip, { pointerId: 1, clientX: 100, button: 0 });
+    fireEvent.pointerMove(grip, { pointerId: 1, clientX: 50 });
+    expect(grip).toHaveAttribute("aria-valuenow", "370");
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.pointerUp(grip, { pointerId: 1, clientX: 0 });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(400);
+  });
+
+  it("drops a cancelled preview and ignores unrelated pointers", () => {
+    const { grip, onChange } = dock();
+    fireEvent.pointerDown(grip, { pointerId: 1, clientX: 100, button: 0 });
+    fireEvent.pointerMove(grip, { pointerId: 2, clientX: 50 });
+    expect(grip).toHaveAttribute("aria-valuenow", "320");
+    fireEvent.pointerMove(grip, { pointerId: 1, clientX: 180 });
+    expect(grip).toHaveAttribute("aria-valuenow", "280");
+    fireEvent.pointerCancel(grip, { pointerId: 1 });
+    expect(grip).toHaveAttribute("aria-valuenow", "320");
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("moves the divider by keyboard and restores the default by key or double click", async () => {
+    const { grip, onChange, onReset } = dock();
+    grip.focus();
+    await userEvent.keyboard("{ArrowLeft}{Shift>}{ArrowRight}{/Shift}{Home}{End}{Enter}");
+    expect(onChange.mock.calls).toEqual([[328], [319], [280], [400]]);
+    fireEvent.doubleClick(grip);
+    expect(onReset).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps actions separate from selection and group content mounted while folded", async () => {
+    const pick = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Panel dock="end" head={{ title: "Layers" }}>
+        <PanelGroup title="Clothes" count={1}>
+          <PanelItem label="Coat" meta="2 maps" selected onSelect={pick} actions={<button>Hide</button>} />
+        </PanelGroup>
+      </Panel>,
+    );
+    const row = screen.getByRole("button", { name: "Coat", pressed: true });
+    await user.click(screen.getByText("Hide"));
+    expect(pick).not.toHaveBeenCalled();
+    await user.click(row);
+    expect(pick).toHaveBeenCalledOnce();
+    await user.click(screen.getByText("Clothes"));
+    expect(row.closest("details")).not.toHaveAttribute("open");
+    expect(row).toBeInTheDocument();
+  });
+
   const tabs = [
     { id: "parts" as const, label: "Parts", count: 12 },
     { id: "issues" as const, label: "Issues", count: 0, marked: true },

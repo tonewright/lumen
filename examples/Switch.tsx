@@ -14,3 +14,9 @@ export function OnAndOff() {
     </>
   );
 }
+
+/** The visible name turns the switch too. */
+export function Labelled() {
+  const [on, setOn] = useState(false);
+  return <Switch label="Show the grid" showLabel checked={on} onChange={setOn} />;
+}

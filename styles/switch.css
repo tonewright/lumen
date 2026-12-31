@@ -1,6 +1,23 @@
 /* SPDX-FileCopyrightText: 2026 stringwright
  * SPDX-License-Identifier: GPL-3.0-or-later */
 
+.lm-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lm-sp-3);
+  overflow-wrap: anywhere;
+}
+
+.lm-switch-row[data-disabled] {
+  opacity: .6;
+}
+
+.lm-switch-row[data-focus-visible] .lm-switch {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .lm-switch {
   --lm-bed: var(--lm-state-active);
   position: relative;

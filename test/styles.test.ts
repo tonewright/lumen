@@ -13,7 +13,7 @@ const all = sheets.map((s) => s.css).join("\n");
 const code = readdirSync(join(ROOT, "src")).map((file) => readFileSync(join(ROOT, "src", file), "utf8")).join("\n");
 
 const HOSTS_CLASSES = ["lm-bed", "lm-bed--row", "lm-field", "lm-lit", "lm-on-media", "lm-select", "lm-unseen", "lm-well"];
-const HOSTS_KNOBS = ["--lm-panel-w", "--lm-scroll-inset", "--lm-slider-label"];
+const HOSTS_KNOBS = ["--lm-panel-foot-h", "--lm-panel-w", "--lm-scroll-inset", "--lm-slider-label"];
 const COMPONENTS_KNOBS = ["--lm-plate-w", "--lm-plate-x", "--lm-scroll-h", "--lm-scroll-t", "--lm-swatch", "--lm-track", "--lm-well"];
 
 it("imports every sheet once, into the one layer", () => {
@@ -88,6 +88,12 @@ it("leaves the slider's thumb to React Aria: its anchor stated, its transform an
   expect(body(".lm-slider__thumb")).toMatch(/top: 50%/);
   expect(body(".lm-slider__thumb")).not.toMatch(/transform:/);
   expect(body(".lm-slider__track")).not.toMatch(/display:|align-items/);
+});
+
+it("keeps the switch track and knob visible when the system removes backgrounds", () => {
+  const contrast = (selector: string) => rules.find((r) => r.name === "calm.css" && r.selector === selector)?.body;
+  expect(contrast(".lm-switch")).toMatch(/--lm-bed-line: [1-9]\d*px solid CanvasText;/);
+  expect(contrast(".lm-switch::after")).toMatch(/border: [1-9]\d*px solid CanvasText;/);
 });
 
 it("clears every blur for a person who asked for no transparency", () => {

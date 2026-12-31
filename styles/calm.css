@@ -36,9 +36,18 @@
   .lm-stack__pick:focus-visible,
   .lm-swatchinput:focus-within,
   .lm-switch[data-focus-visible],
+  .lm-switch-row[data-focus-visible] .lm-switch,
   .lm-well:focus-visible {
     outline: 2px solid Highlight;
     outline-offset: 2px;
+  }
+
+  .lm-switch {
+    --lm-bed-line: 1px solid CanvasText;
+  }
+
+  .lm-switch::after {
+    border: 2px solid CanvasText;
   }
 
   .lm-bed[data-lit]::before {

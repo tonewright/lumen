@@ -38,6 +38,16 @@ it("a switch is named, and the space bar turns it", async () => {
   expect(screen.getByRole("switch", { name: "Show hidden files" })).toBeChecked();
 });
 
+it("the visible switch name and space bar operate the same control", async () => {
+  render(<Held from={false}>{(on, set) => <Switch checked={on} onChange={set} label="Grid" showLabel />}</Held>);
+  const input = screen.getByRole("switch", { name: "Grid" });
+  await userEvent.click(screen.getByText("Grid"));
+  expect(input).toBeChecked();
+  input.focus();
+  await userEvent.keyboard(" ");
+  expect(input).not.toBeChecked();
+});
+
 describe("Checkbox", () => {
   it("is turned by the space bar", async () => {
     render(<Held from={false}>{(on, set) => <Checkbox checked={on} onChange={set}>Include hidden</Checkbox>}</Held>);

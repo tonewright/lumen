@@ -90,6 +90,12 @@ it("leaves the slider's thumb to React Aria: its anchor stated, its transform an
   expect(body(".lm-slider__track")).not.toMatch(/display:|align-items/);
 });
 
+it("keeps the switch track and knob visible when the system removes backgrounds", () => {
+  const contrast = (selector: string) => rules.find((r) => r.name === "calm.css" && r.selector === selector)?.body;
+  expect(contrast(".lm-switch")).toMatch(/--lm-bed-line: [1-9]\d*px solid CanvasText;/);
+  expect(contrast(".lm-switch::after")).toMatch(/border: [1-9]\d*px solid CanvasText;/);
+});
+
 it("clears every blur for a person who asked for no transparency", () => {
   const cleared = declared(rules.find((r) => r.name === "tokens.css" && r.selector.includes("data-reduce-transparency"))!.body);
   const blurs = [...tokens().keys()].filter((name) => /blur|filter/.test(name));
